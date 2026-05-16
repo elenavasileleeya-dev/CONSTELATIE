@@ -1,0 +1,3270 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Constelații Sistemice — Vindecă trauma din neam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:        #F8F1F6;
+    --bg-warm:   #FBF5F2;
+    --lavender:  #D9B8E6;
+    --amethyst:  #C89BD8;
+    --rose:      #E8B8C9;
+    --plum:      #4A2B55;
+    --plum-soft: #6E4A7A;
+    --champagne: #D8BFA6;
+    --champagne-deep: #B8956E;
+    --card:      #FFFFFF;
+    --ink:       #2A1832;
+    --line:      rgba(74,43,85,0.12);
+    --line-soft: rgba(74,43,85,0.06);
+    --shadow-sm: 0 1px 2px rgba(74,43,85,0.04), 0 4px 14px rgba(74,43,85,0.05);
+    --shadow-md: 0 4px 18px rgba(74,43,85,0.06), 0 24px 60px -20px rgba(74,43,85,0.12);
+    --shadow-lg: 0 30px 80px -30px rgba(74,43,85,0.25);
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans:  "Inter", system-ui, -apple-system, sans-serif;
+    --mono:  "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:
+      radial-gradient(60% 50% at 12% 8%, rgba(217,184,230,0.55), transparent 60%),
+      radial-gradient(45% 40% at 88% 18%, rgba(232,184,201,0.45), transparent 60%),
+      radial-gradient(60% 50% at 50% 100%, rgba(216,191,166,0.25), transparent 60%);
+    pointer-events:none; z-index:0;
+  }
+  body::after{
+    content:"";
+    position:fixed; inset:0;
+    background-image: radial-gradient(rgba(74,43,85,0.06) 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity:.35;
+    mix-blend-mode:multiply;
+    pointer-events:none; z-index:1;
+  }
+  main, header, footer { position:relative; z-index:2 }
+
+  h1,h2,h3,h4{ font-family:var(--serif); font-weight:500; letter-spacing:-0.01em; color:var(--plum); margin:0; text-wrap:balance }
+  h1{ font-size: clamp(44px, 6vw, 86px); line-height:1.02; letter-spacing:-0.025em }
+  h2{ font-size: clamp(32px, 3.6vw, 54px); line-height:1.06 }
+  h3{ font-size: clamp(22px, 1.8vw, 30px); line-height:1.15 }
+  p{ margin:0; text-wrap:pretty }
+  .lede{ font-size: clamp(17px,1.25vw,19px); line-height:1.6; color:var(--plum-soft); max-width: 60ch }
+  .eyebrow{
+    font-family:var(--mono); font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--champagne-deep); display:inline-flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:""; width:18px; height:1px; background:var(--champagne-deep) }
+  a{ color:inherit }
+
+  .wrap{ max-width:1280px; margin:0 auto; padding: 0 32px }
+  section{ padding: 96px 0; position:relative }
+  @media (max-width: 720px){ section{ padding: 64px 0 } .wrap{ padding: 0 20px } }
+
+  .nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    background: rgba(248,241,246,0.7);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:18px 32px }
+  .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--plum) }
+  .brand .mark{
+    width:34px; height:34px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--rose) 35%, var(--lavender) 70%, var(--amethyst));
+    box-shadow: inset 0 0 14px rgba(255,255,255,.6), 0 4px 14px rgba(200,155,216,.45);
+    position:relative;
+  }
+  .brand .mark::after{
+    content:""; position:absolute; inset:6px; border:1px solid rgba(255,255,255,.55); border-radius:50%;
+  }
+  .brand .name{ font-family:var(--serif); font-size:20px; letter-spacing:.01em }
+  .brand .name em{ font-style:italic; color:var(--plum-soft) }
+  .nav-links{ display:flex; gap:28px; align-items:center }
+  .nav-links a{ text-decoration:none; font-size:13.5px; color:var(--plum-soft); letter-spacing:.01em }
+  .nav-links a:hover{ color:var(--plum) }
+  .nav-cta{
+    font-family:var(--sans); font-size:13px; padding:10px 18px;
+    border-radius: 999px; background:var(--plum); color:#fff !important; text-decoration:none;
+    box-shadow: 0 8px 24px -8px rgba(74,43,85,.5);
+  }
+  @media (max-width: 860px){ .nav-links{ display:none } }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:var(--sans); font-size:14.5px; font-weight:500;
+    padding:14px 24px; border-radius: 999px; text-decoration:none; cursor:pointer; border:0;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{ transform: translateY(-1px) }
+  .btn-primary{
+    background: linear-gradient(135deg, var(--plum) 0%, #5C2F6A 100%);
+    color:#fff;
+    box-shadow: 0 16px 40px -16px rgba(74,43,85,.55), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .btn-ghost{
+    background: rgba(255,255,255,.6);
+    color: var(--plum);
+    border:1px solid var(--line);
+    backdrop-filter: blur(10px);
+  }
+  .btn-ghost:hover{ background:#fff }
+  .btn .arrow{ width:14px; height:14px }
+
+  .hero{ padding-top: 56px; padding-bottom: 80px }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.05fr 1fr; gap: 72px; align-items:center;
+  }
+  @media (max-width: 980px){ .hero-grid{ grid-template-columns: 1fr; gap: 40px } }
+
+  .hero h1 em{
+    font-style: italic;
+    background: linear-gradient(120deg, var(--plum) 0%, #7B4A8C 50%, var(--champagne-deep) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub{ margin-top: 26px; font-size: clamp(16px,1.2vw,18.5px); color:var(--plum-soft); max-width: 52ch; line-height:1.6 }
+  .hero-ctas{ display:flex; gap:14px; margin-top: 36px; flex-wrap:wrap }
+  .hero-reassure{
+    margin-top:22px; display:flex; align-items:center; gap:10px;
+    font-size:13px; color:var(--plum-soft); letter-spacing:.01em;
+  }
+  .hero-reassure .dot{ width:6px; height:6px; border-radius:50%; background: var(--champagne); box-shadow:0 0 0 4px rgba(216,191,166,.25) }
+  .hero-tag{
+    margin-top: 16px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--champagne-deep);
+    max-width: 44ch;
+  }
+
+  .field{
+    position:relative;
+    aspect-ratio: 1/1;
+    width:100%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,.85) 0%, rgba(248,241,246,.6) 45%, rgba(217,184,230,.25) 75%, transparent 100%);
+    box-shadow:
+      inset 0 0 80px rgba(217,184,230,.35),
+      0 60px 120px -60px rgba(200,155,216,.45);
+    overflow:visible;
+  }
+  .field::before{
+    content:""; position:absolute; inset:8%; border-radius:50%;
+    border:1px dashed rgba(74,43,85,0.12);
+  }
+  .field::after{
+    content:""; position:absolute; inset:24%; border-radius:50%;
+    border:1px dashed rgba(74,43,85,0.08);
+  }
+  .field-caption{
+    position:absolute; left:50%; bottom:-22px; transform:translateX(-50%);
+    font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--champagne-deep); white-space:nowrap;
+  }
+  .orb{
+    position:absolute; transform: translate(-50%,-50%);
+    display:flex; align-items:center; justify-content:center;
+    padding: 10px 18px; border-radius: 999px;
+    font-size:13px; color:var(--plum);
+    background: rgba(255,255,255,0.78);
+    border:1px solid rgba(255,255,255,0.9);
+    box-shadow:
+      0 8px 26px -8px rgba(200,155,216,.4),
+      inset 0 0 0 1px rgba(217,184,230,.5);
+    backdrop-filter: blur(10px);
+    animation: drift 9s ease-in-out infinite;
+    cursor: grab;
+    user-select:none;
+  }
+  .orb.is-self{
+    background: radial-gradient(circle at 35% 30%, #fff, var(--rose) 40%, var(--lavender) 90%);
+    color: var(--plum); font-family:var(--serif); font-size:15px;
+    box-shadow:
+      0 14px 40px -10px rgba(200,155,216,.55),
+      inset 0 0 14px rgba(255,255,255,.7);
+    padding: 14px 22px;
+  }
+  .orb:hover{ transform: translate(-50%,-50%) scale(1.05); z-index:5 }
+
+  .field svg.lines{
+    position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+  }
+
+  @keyframes drift{
+    0%,100%{ margin-top:0 }
+    50%   { margin-top:-6px }
+  }
+
+  .sec-head{
+    display:grid; grid-template-columns: 1fr 1.5fr; gap:60px; align-items:end; margin-bottom: 56px;
+  }
+  .sec-head h2{ max-width:14ch }
+  @media (max-width: 860px){ .sec-head{ grid-template-columns:1fr; gap:24px; margin-bottom:36px } .sec-head h2{max-width:none} }
+
+  .grid-3{ display:grid; grid-template-columns: repeat(3,1fr); gap:20px }
+  .grid-2{ display:grid; grid-template-columns: repeat(2,1fr); gap:20px }
+  .grid-4{ display:grid; grid-template-columns: repeat(4,1fr); gap:18px }
+  @media (max-width: 980px){ .grid-3,.grid-4{ grid-template-columns: repeat(2,1fr) } }
+  @media (max-width: 640px){ .grid-3,.grid-2,.grid-4{ grid-template-columns: 1fr } }
+
+  .card{
+    background: rgba(255,255,255,0.7);
+    border:1px solid rgba(255,255,255,0.9);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(14px);
+    transition: transform .25s ease, box-shadow .25s ease;
+    position:relative;
+  }
+  .card:hover{ transform:translateY(-3px); box-shadow: var(--shadow-md) }
+  .card h3{ margin-bottom:10px }
+  .card p{ color:var(--plum-soft); font-size:14.5px; line-height:1.6 }
+  .card .glyph{
+    width:42px; height:42px; border-radius:50%; margin-bottom:18px;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--rose) 40%, var(--lavender));
+    box-shadow: inset 0 0 12px rgba(255,255,255,.6);
+  }
+  .card.tint-rose .glyph{ background: radial-gradient(circle at 35% 30%, #fff, var(--rose) 60%) }
+  .card.tint-amethyst .glyph{ background: radial-gradient(circle at 35% 30%, #fff, var(--amethyst) 60%) }
+  .card.tint-champagne .glyph{ background: radial-gradient(circle at 35% 30%, #fff, var(--champagne)) }
+
+  .pathway{
+    background: rgba(255,255,255,0.65);
+    border:1px solid rgba(255,255,255,0.9);
+    border-radius: 24px;
+    padding:32px;
+    display:flex; flex-direction:column; gap:18px;
+    box-shadow: var(--shadow-sm);
+    transition: transform .25s ease, box-shadow .25s ease;
+    position:relative; overflow:hidden;
+  }
+  .pathway::after{
+    content:""; position:absolute; right:-50px; top:-50px;
+    width:160px; height:160px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.9), var(--lavender) 60%, transparent 75%);
+    opacity:.55;
+  }
+  .pathway:hover{ transform:translateY(-3px); box-shadow: var(--shadow-md) }
+  .pathway .label{
+    font-family:var(--mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+    color: var(--champagne-deep);
+  }
+  .pathway h3{ font-size: 26px }
+  .pathway p{ color:var(--plum-soft); font-size:14.5px; line-height:1.6 }
+  .pathway .cta{
+    margin-top:auto;
+    font-size:13.5px; color:var(--plum); text-decoration:none;
+    display:inline-flex; align-items:center; gap:10px;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 16px;
+  }
+  .pathway .cta .arrow{ transition: transform .2s ease }
+  .pathway:hover .cta .arrow{ transform: translateX(4px) }
+
+  .explore{ display:grid; grid-template-columns: repeat(3,1fr); gap:14px }
+  @media (max-width:1080px){ .explore{ grid-template-columns: repeat(3,1fr) } }
+  @media (max-width:780px){ .explore{ grid-template-columns: 1fr } }
+  .explore .card{ padding: 22px; border-radius:18px; }
+  .explore .card h4{ font-family:var(--serif); font-size:19px; color:var(--plum); margin-bottom:8px; line-height:1.2 }
+  .explore .card p{ font-size:13.5px; line-height:1.55 }
+
+  .steps{ display:grid; grid-template-columns: repeat(5,1fr); gap:14px }
+  @media (max-width:1080px){ .steps{ grid-template-columns: repeat(2,1fr) } }
+  @media (max-width:640px){ .steps{ grid-template-columns: 1fr } }
+  .step{
+    padding: 26px 24px;
+    border-radius:20px;
+    background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.45));
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow: var(--shadow-sm);
+    position:relative;
+  }
+  .step .n{
+    font-family:var(--serif); font-style:italic; color:var(--amethyst);
+    font-size: 14px; letter-spacing:.06em; margin-bottom: 14px; display:block;
+  }
+  .step .n::after{
+    content:""; display:inline-block; width:22px; height:1px; background:var(--champagne); vertical-align:middle; margin-left:10px;
+  }
+  .step h4{ font-family:var(--serif); font-size:21px; color:var(--plum); margin:0 0 8px; line-height:1.15 }
+  .step p{ font-size:13.5px; color:var(--plum-soft); line-height:1.55 }
+
+  .footnote{
+    margin-top:36px; font-size:13px; color:var(--plum-soft);
+    padding: 18px 22px; border-radius:14px;
+    background: rgba(216,191,166,0.18);
+    border: 1px solid rgba(216,191,166,0.4);
+    max-width: 780px;
+  }
+
+  .tool{
+    background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.35));
+    border:1px solid rgba(255,255,255,.9);
+    border-radius: 28px;
+    padding: 14px;
+    box-shadow: var(--shadow-lg);
+    display:grid;
+    grid-template-columns: 280px 1fr 320px;
+    gap:14px;
+    min-height: 640px;
+  }
+  @media (max-width:1100px){ .tool{ grid-template-columns: 240px 1fr 280px; min-height:600px } }
+  @media (max-width: 880px){ .tool{ grid-template-columns: 1fr; } .tool-side, .tool-side-right{ max-height: 320px; overflow-y:auto } }
+
+  .tool-side, .tool-stage, .tool-side-right{
+    background: rgba(255,255,255,.85);
+    border-radius: 20px;
+    padding: 18px;
+    border:1px solid var(--line-soft);
+  }
+  .tool-stage{ padding:0; overflow:hidden; position:relative; min-height: 480px;
+    background:
+      radial-gradient(circle at 50% 45%, #fff 0%, var(--bg) 55%, rgba(217,184,230,.5) 100%);
+  }
+  .tool h5{
+    font-family:var(--mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--champagne-deep); margin:0 0 12px; font-weight:400;
+  }
+  .tool-side .search{
+    width:100%; padding: 10px 14px; border-radius:999px;
+    border:1px solid var(--line); background:#fff; font-family:var(--sans); font-size:13px; color:var(--plum);
+    margin-bottom:14px;
+  }
+  .tool-side .filters{
+    display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;
+  }
+  .chip{
+    font-family:var(--sans); font-size:11.5px;
+    padding: 5px 11px; border-radius:999px;
+    background: rgba(217,184,230,.25); color: var(--plum-soft);
+    border: 1px solid transparent; cursor:pointer;
+  }
+  .chip.is-on{ background: var(--plum); color:#fff }
+
+  .pill-list{ display:flex; flex-wrap:wrap; gap:6px }
+  .pill{
+    display:inline-flex; align-items:center; gap:6px;
+    padding: 7px 13px; border-radius:999px;
+    background: #fff; border: 1px solid var(--line);
+    font-size:12.5px; color: var(--plum);
+    cursor: grab; user-select:none;
+    box-shadow: 0 1px 0 rgba(74,43,85,.04);
+    transition: all .15s ease;
+  }
+  .pill::before{
+    content:""; width:8px; height:8px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--lavender));
+    box-shadow: 0 0 0 1px rgba(217,184,230,.7);
+  }
+  .pill:hover{ background: rgba(248,241,246,1); transform: translateY(-1px) }
+  .pill.is-rose::before{ background: radial-gradient(circle at 35% 30%, #fff, var(--rose)) }
+  .pill.is-cham::before{ background: radial-gradient(circle at 35% 30%, #fff, var(--champagne)) }
+  .pill.is-amethyst::before{ background: radial-gradient(circle at 35% 30%, #fff, var(--amethyst)) }
+
+  .tool-side .group{ margin-top:18px }
+  .tool-side .group-title{ font-family:var(--serif); font-style:italic; color:var(--plum); font-size:14px; margin-bottom:8px }
+
+  .add-custom{
+    margin-top:14px;
+    width:100%; padding:10px 14px; border-radius:12px;
+    border:1px dashed var(--line); background: transparent;
+    color: var(--plum-soft); font-size:12.5px; font-family:var(--sans); cursor:pointer;
+  }
+  .add-custom:hover{ background: rgba(255,255,255,.6); color:var(--plum) }
+
+  .stage-head{
+    position:absolute; top:18px; left:22px; right:22px;
+    display:flex; justify-content:space-between; align-items:center; gap:14px;
+    z-index:4;
+  }
+  .stage-title{ font-family:var(--serif); font-size:18px; color:var(--plum); font-style:italic }
+  .stage-tabs{ display:flex; gap:4px; background:#fff; padding:4px; border-radius:999px; border:1px solid var(--line) }
+  .stage-tabs button{
+    border:0; background:transparent; padding:6px 12px; font-size:12px; border-radius:999px; color:var(--plum-soft); cursor:pointer; font-family:var(--sans);
+  }
+  .stage-tabs button.is-on{ background: var(--plum); color:#fff }
+  .stage-canvas{
+    position:absolute; inset: 56px 18px 56px;
+    border-radius: 14px;
+    overflow:hidden;
+  }
+  .stage-canvas::before{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,.8) 0%, rgba(255,255,255,0) 60%),
+      radial-gradient(circle at 50% 50%, rgba(217,184,230,.55) 0%, transparent 65%);
+  }
+  .ring{
+    position:absolute; border:1px dashed rgba(74,43,85,.10); border-radius:50%;
+    left:50%; top:50%; transform: translate(-50%,-50%);
+  }
+  .ring-1{ width:75%; aspect-ratio:1 }
+  .ring-2{ width:50%; aspect-ratio:1 }
+  .ring-3{ width:28%; aspect-ratio:1 }
+
+  .token{
+    position:absolute; transform: translate(-50%,-50%);
+    padding: 8px 14px; border-radius:999px; font-size:12.5px; color:var(--plum);
+    background:#fff; border:1px solid var(--line);
+    box-shadow: 0 10px 24px -10px rgba(200,155,216,.45), inset 0 0 0 1px rgba(255,255,255,.9);
+    display:inline-flex; align-items:center; gap:8px;
+    cursor: grab; user-select:none;
+    white-space: nowrap;
+  }
+  .token::before{
+    content:""; width:9px; height:9px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--lavender));
+    box-shadow: 0 0 0 1px rgba(217,184,230,.7), 0 0 10px rgba(200,155,216,.5);
+  }
+  .token.self{
+    background: radial-gradient(circle at 35% 30%, #fff, var(--rose) 50%, var(--lavender));
+    font-family:var(--serif); font-style:italic; font-size:14px;
+    padding: 10px 16px;
+    box-shadow: 0 14px 30px -10px rgba(200,155,216,.55);
+  }
+  .token.self::before{ display:none }
+  .token.rose::before{ background: radial-gradient(circle at 35% 30%, #fff, var(--rose)) }
+  .token.cham::before{ background: radial-gradient(circle at 35% 30%, #fff, var(--champagne)) }
+  .token.amethyst::before{ background: radial-gradient(circle at 35% 30%, #fff, var(--amethyst)) }
+  .token.is-excluded{ opacity:.5 }
+  .token.is-selected{ outline: 2px solid var(--amethyst); outline-offset: 3px }
+
+  .relation-line{ position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none }
+
+  .stage-foot{
+    position:absolute; bottom:14px; left:18px; right:18px; z-index:4;
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--plum-soft); text-transform:uppercase;
+    flex-wrap:wrap;
+  }
+  .stage-foot .tools{ display:flex; gap:6px; flex-wrap:wrap }
+  .stage-foot .tools button{
+    border:1px solid var(--line); background:#fff; padding:6px 12px; border-radius:999px;
+    font-family:var(--sans); font-size:11px; color:var(--plum); cursor:pointer;
+    text-transform:none; letter-spacing:0;
+  }
+  .stage-foot .tools button:hover{ background: var(--bg) }
+  .stage-foot .tools button.primary{ background: var(--plum); color:#fff; border-color: var(--plum) }
+
+  .tool-side-right h5{ margin-bottom:14px }
+  .obs{ font-family:var(--serif); font-style:italic; color:var(--plum); font-size:19px; line-height:1.3; margin-bottom:18px }
+  .qs{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0 }
+  .qs li{
+    padding: 12px 0;
+    border-top:1px solid var(--line-soft);
+    font-size:13.5px; color:var(--plum-soft); line-height:1.5;
+    display:flex; gap:10px; align-items:flex-start;
+  }
+  .qs li::before{
+    content:""; width:6px; height:6px; border-radius:50%; background:var(--lavender); margin-top:7px; flex-shrink:0;
+    box-shadow: 0 0 0 3px rgba(217,184,230,.3);
+  }
+  .qs li:first-child{ border-top:0 }
+  .interpret-btn{
+    margin-top:18px; width:100%;
+    padding:14px; border-radius:14px; border:0; cursor:pointer;
+    background: linear-gradient(135deg, var(--plum), #5C2F6A);
+    color:#fff; font-size:13.5px; font-family:var(--sans); font-weight:500;
+    box-shadow: 0 14px 28px -12px rgba(74,43,85,.6);
+  }
+
+  .ai-block{
+    background: rgba(255,255,255,.7);
+    border:1px solid rgba(255,255,255,.9);
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: var(--shadow-md);
+  }
+  .ai-quote{
+    font-family:var(--serif); font-size: clamp(22px, 2vw, 28px); line-height:1.35;
+    color:var(--plum); padding: 24px 28px;
+    border-left: 2px solid var(--champagne);
+    margin: 22px 0 0;
+    background: linear-gradient(90deg, rgba(216,191,166,.12), transparent);
+    border-radius: 0 16px 16px 0;
+  }
+  .ai-cols{ display:grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 32px }
+  @media (max-width: 860px){ .ai-cols{ grid-template-columns:1fr } }
+  .ai-list{ list-style:none; padding:0; margin:14px 0 0; display:flex; flex-direction:column; gap:10px }
+  .ai-list li{
+    padding: 12px 16px; border-radius: 12px;
+    background: rgba(248,241,246,.7);
+    font-size:14px; color: var(--plum); line-height:1.5;
+    border:1px solid var(--line-soft);
+  }
+  .ai-list.phrases li{
+    font-family:var(--serif); font-style:italic; font-size:16px;
+    background: rgba(232,184,201,.18);
+    border-color: rgba(232,184,201,.4);
+  }
+  .ai-list.phrases li::before{ content:"„ "; color:var(--champagne-deep) }
+  .ai-list.phrases li::after{ content:" "; color:var(--champagne-deep) }
+  .sublabel{
+    font-family:var(--mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+    color: var(--champagne-deep); margin-top:10px;
+  }
+
+  .repos{
+    display:grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items:center;
+    margin-top: 30px;
+  }
+  @media (max-width: 860px){ .repos{ grid-template-columns:1fr } .repos .arrow-mid{ display:none } }
+  .mini-field{
+    position:relative; aspect-ratio: 1/1;
+    border-radius: 24px; background:
+      radial-gradient(circle at 50% 50%, #fff 0%, rgba(217,184,230,.35) 100%);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow: var(--shadow-sm);
+  }
+  .mini-field .ring{ border-color: rgba(74,43,85,.08) }
+  .mini-token{
+    position:absolute; transform: translate(-50%,-50%);
+    padding: 5px 10px; border-radius:999px; font-size:11px; color:var(--plum);
+    background: #fff; border:1px solid var(--line); white-space:nowrap;
+    box-shadow: 0 4px 14px -6px rgba(200,155,216,.4);
+  }
+  .mini-token.self{
+    background: radial-gradient(circle at 35% 30%, #fff, var(--rose) 50%, var(--lavender));
+    font-style:italic; font-family:var(--serif);
+  }
+  .mini-label{
+    position:absolute; top:14px; left:18px;
+    font-family:var(--mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--champagne-deep);
+  }
+  .arrow-mid{
+    display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--plum-soft);
+  }
+  .arrow-mid svg{ width:28px; height:28px }
+
+  .intuitive{
+    display:grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items:center;
+  }
+  @media (max-width: 860px){ .intuitive{ grid-template-columns:1fr } }
+  .intuitive-vis{
+    aspect-ratio: 1.1/1; position:relative;
+    border-radius: 28px;
+    background: radial-gradient(circle at 50% 50%, #1d1029 0%, #3a2244 50%, #5a3464 100%);
+    overflow:hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .intuitive-vis::before{
+    content:""; position:absolute; inset:0;
+    background-image: radial-gradient(rgba(255,255,255,.1) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .star{
+    position:absolute; width:2px; height:2px; background:#fff; border-radius:50%; opacity:.7;
+  }
+  .num-orb{
+    position:absolute; transform: translate(-50%,-50%);
+    width: 56px; height:56px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), rgba(217,184,230,.85) 60%, rgba(200,155,216,.6));
+    color: var(--plum); font-family:var(--serif); font-style:italic; font-size:22px;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 0 30px rgba(217,184,230,.6), inset 0 0 14px rgba(255,255,255,.6);
+  }
+  .num-orb.revealed::after{
+    content: attr(data-name);
+    position: absolute; top: 100%; left:50%; transform:translateX(-50%);
+    margin-top:8px; font-family:var(--sans); font-style:normal; font-size:11px;
+    color: rgba(255,255,255,.85); white-space:nowrap;
+    background: rgba(0,0,0,.25); padding: 3px 9px; border-radius:999px;
+  }
+
+  .why-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:14px }
+  @media (max-width:980px){ .why-grid{ grid-template-columns: repeat(2,1fr) } }
+  @media (max-width:640px){ .why-grid{ grid-template-columns: 1fr } }
+  .why-card{
+    padding: 22px;
+    background: rgba(255,255,255,.55);
+    border:1px solid rgba(255,255,255,.85);
+    border-radius: 18px;
+    font-family:var(--serif); font-style:italic; font-size: 17px; line-height:1.3; color: var(--plum);
+  }
+  .why-card .dot{
+    display:inline-block; width:8px; height:8px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--lavender));
+    margin-bottom: 14px;
+  }
+
+  .no-acc{ display:grid; grid-template-columns: 1fr 1fr; gap: 18px }
+  @media (max-width:720px){ .no-acc{ grid-template-columns:1fr } }
+  .acc-card{
+    padding: 32px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.7);
+    border:1px solid rgba(255,255,255,.9);
+    display:flex; flex-direction:column; gap:14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .acc-card.primary{
+    background: linear-gradient(160deg, var(--plum), #3B2245);
+    color: #fff;
+  }
+  .acc-card.primary h3, .acc-card.primary p{ color:#fff }
+  .acc-card p{ color: var(--plum-soft); font-size: 14.5px }
+  .acc-card .btn-line{
+    display:inline-flex; align-items:center; gap:10px;
+    color: inherit; text-decoration:none; font-size:14px;
+    margin-top:auto; padding-top:10px;
+    border-top:1px solid rgba(255,255,255,.25);
+  }
+  .acc-card:not(.primary) .btn-line{ border-color: var(--line-soft); color: var(--plum) }
+
+  .pricing{ display:grid; grid-template-columns: 1fr 1.2fr; gap:18px }
+  @media (max-width:860px){ .pricing{ grid-template-columns:1fr } }
+  .plan{
+    padding: 36px;
+    border-radius: 24px;
+    background: rgba(255,255,255,.7);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow: var(--shadow-sm);
+    display:flex; flex-direction:column; gap:18px;
+  }
+  .plan.premium{
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(232,184,201,.35), transparent 50%),
+      radial-gradient(120% 100% at 0% 100%, rgba(217,184,230,.4), transparent 50%),
+      #fff;
+    border:1px solid rgba(216,191,166,.5);
+    box-shadow: var(--shadow-md);
+    position:relative; overflow:hidden;
+  }
+  .plan h3{ font-size: 28px }
+  .plan .price{
+    font-family:var(--serif); font-size: 38px; color:var(--plum); letter-spacing:-0.01em;
+  }
+  .plan .price small{ font-size:13px; font-family:var(--sans); color: var(--plum-soft); margin-left:6px }
+  .plan ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px }
+  .plan ul li{
+    font-size:14px; color: var(--plum-soft); display:flex; align-items:flex-start; gap:10px;
+  }
+  .plan ul li::before{
+    content:""; width:6px; height:6px; border-radius:50%; background: var(--champagne); margin-top:8px; flex-shrink:0;
+    box-shadow: 0 0 0 3px rgba(216,191,166,.3);
+  }
+  .plan-tag{
+    font-family:var(--mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+    color: var(--champagne-deep);
+  }
+
+  .final{
+    text-align:center;
+    padding: 100px 32px;
+    border-radius: 32px;
+    background:
+      radial-gradient(60% 60% at 50% 0%, rgba(232,184,201,.45), transparent 70%),
+      radial-gradient(70% 60% at 50% 100%, rgba(217,184,230,.5), transparent 70%),
+      linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.35));
+    border:1px solid rgba(255,255,255,.9);
+    position:relative; overflow:hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .final h2{ position:relative; max-width: 18ch; margin: 0 auto }
+  .final p{ position:relative; max-width: 56ch; margin: 22px auto 36px; color: var(--plum-soft) }
+  .final .btn{ position:relative }
+
+  footer{ padding: 60px 0 40px; border-top: 1px solid var(--line-soft); margin-top:60px }
+  .footer-grid{ display:grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px }
+  @media (max-width:860px){ .footer-grid{ grid-template-columns:1fr 1fr } }
+  .foot-col h6{ font-family:var(--mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase; color: var(--champagne-deep); margin:0 0 14px; font-weight:400 }
+  .foot-col ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px }
+  .foot-col a{ color: var(--plum-soft); text-decoration:none; font-size:13.5px }
+  .foot-col a:hover{ color: var(--plum) }
+  .disclaimer{
+    margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line-soft);
+    font-size: 12px; color: var(--plum-soft); max-width: 80ch; line-height:1.6;
+  }
+
+  .sec-bg-warm{ background: linear-gradient(180deg, transparent, rgba(255,255,255,.4) 30%, rgba(255,255,255,.4) 70%, transparent) }
+
+  /* ===========================================================
+     REVIEWS — right-to-left marquee
+     =========================================================== */
+  .reviews{ position:relative; overflow:hidden; padding-top: 8px; padding-bottom: 8px }
+  .reviews::before,
+  .reviews::after{
+    content:""; position:absolute; top:0; bottom:0; width: 140px; z-index:3; pointer-events:none;
+  }
+  .reviews::before{ left:0;  background: linear-gradient(90deg, var(--bg) 0%, rgba(248,241,246,0) 100%) }
+  .reviews::after { right:0; background: linear-gradient(270deg, var(--bg) 0%, rgba(248,241,246,0) 100%) }
+
+  .marquee{
+    display: flex;
+    width: max-content;
+    gap: 20px;
+    animation: marqueeScroll 70s linear infinite;
+    padding: 14px 0;
+  }
+  .marquee:hover{ animation-play-state: paused }
+  @keyframes marqueeScroll{
+    from{ transform: translateX(0) }
+    to  { transform: translateX(-50%) }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee{ animation-duration: 220s }
+  }
+
+  .review-card{
+    flex: 0 0 auto;
+    width: 360px;
+    background: rgba(255,255,255,0.78);
+    border:1px solid rgba(255,255,255,0.9);
+    border-radius: 22px;
+    padding: 26px 26px 22px;
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(10px);
+    display:flex; flex-direction:column; gap:14px;
+    position:relative;
+  }
+  .review-card::before{
+    content:"“";
+    position:absolute; top: 12px; right: 22px;
+    font-family: var(--serif); font-style: italic;
+    font-size: 56px; line-height:1; color: var(--champagne);
+    opacity:.55;
+  }
+  .review-card .stars{
+    display:inline-flex; gap:3px; color: var(--champagne-deep);
+    font-size: 13px; letter-spacing: 2px;
+  }
+  .review-card .quote{
+    font-family: var(--serif);
+    font-size: 17.5px; line-height: 1.5; color: var(--plum);
+    font-style: italic;
+    text-wrap: pretty;
+  }
+  .review-card .who{
+    display:flex; align-items:center; gap:12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .review-card .avatar{
+    width: 38px; height: 38px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--rose) 45%, var(--lavender) 90%);
+    box-shadow: inset 0 0 10px rgba(255,255,255,.6);
+    flex-shrink: 0;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--serif); font-style: italic; font-size: 15px;
+    color: var(--plum);
+  }
+  .review-card .avatar.b{ background: radial-gradient(circle at 35% 30%, #fff, var(--amethyst) 60%) }
+  .review-card .avatar.c{ background: radial-gradient(circle at 35% 30%, #fff, var(--champagne) 65%) }
+  .review-card .avatar.d{ background: radial-gradient(circle at 35% 30%, #fff, var(--rose) 60%, var(--champagne)) }
+  .review-card .meta{ display:flex; flex-direction:column; gap: 2px; min-width: 0 }
+  .review-card .name{ font-size: 13.5px; color: var(--plum); font-weight: 500 }
+  .review-card .sub{
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--champagne-deep);
+  }
+
+  @media (max-width: 640px){
+    .review-card{ width: 300px; padding: 22px }
+    .review-card .quote{ font-size: 16px }
+    .reviews::before, .reviews::after{ width: 60px }
+  }
+
+  .reveal{ opacity:0; transform: translateY(14px); transition: opacity .8s ease, transform .8s ease }
+  .reveal.in{ opacity:1; transform:none }
+
+  /* whole-section slide-up (used for #cum) — animates as one block */
+  .reveal-section{
+    opacity:0;
+    transform: translateY(72px);
+    transition: opacity 1s ease, transform 1.1s cubic-bezier(.22,1,.36,1);
+    will-change: transform, opacity;
+  }
+  .reveal-section.in{ opacity:1; transform:none }
+
+  /* Cum funcționează — 3 cards in from left, 3 from right, converge to the row */
+  #cum .steps .step{
+    opacity: 0;
+    transition: opacity .9s ease, transform 1.1s cubic-bezier(.22,1,.36,1);
+    will-change: transform, opacity;
+  }
+  #cum .steps .step:nth-child(1){ transform: translateX(-120px) }
+  #cum .steps .step:nth-child(2){ transform: translateX(-90px)  }
+  #cum .steps .step:nth-child(3){ transform: translateX(-60px)  }
+  #cum .steps .step:nth-child(4){ transform: translateX(60px)   }
+  #cum .steps .step:nth-child(5){ transform: translateX(90px)   }
+  #cum .steps .step:nth-child(6){ transform: translateX(120px)  }
+  #cum.in .steps .step{ opacity: 1; transform: translateX(0) }
+  /* stagger inward — closest cards lock in first, outer ones glide a touch later */
+  #cum.in .steps .step:nth-child(1){ transition-delay: .25s }
+  #cum.in .steps .step:nth-child(2){ transition-delay: .15s }
+  #cum.in .steps .step:nth-child(3){ transition-delay: .05s }
+  #cum.in .steps .step:nth-child(4){ transition-delay: .05s }
+  #cum.in .steps .step:nth-child(5){ transition-delay: .15s }
+  #cum.in .steps .step:nth-child(6){ transition-delay: .25s }
+
+  @media (max-width: 1080px){
+    /* grid collapses to 2 cols — just fade up, no horizontal slide */
+    #cum .steps .step{ transform: translateY(28px) !important }
+    #cum.in .steps .step{ transform: translateY(0) !important }
+  }
+
+  /* De ce avem nevoie — 4-col grid, cards converge per row */
+  #de-ce .why-grid .why-card{
+    opacity: 0;
+    transition: opacity .9s ease, transform 1.1s cubic-bezier(.22,1,.36,1);
+    will-change: transform, opacity;
+  }
+  /* row 1: 1,2 from left  |  3,4 from right */
+  #de-ce .why-grid .why-card:nth-child(1){ transform: translateX(-120px) }
+  #de-ce .why-grid .why-card:nth-child(2){ transform: translateX(-70px)  }
+  #de-ce .why-grid .why-card:nth-child(3){ transform: translateX(70px)   }
+  #de-ce .why-grid .why-card:nth-child(4){ transform: translateX(120px)  }
+  /* row 2: 5,6 from left | 7,8 from right */
+  #de-ce .why-grid .why-card:nth-child(5){ transform: translateX(-120px) }
+  #de-ce .why-grid .why-card:nth-child(6){ transform: translateX(-70px)  }
+  #de-ce .why-grid .why-card:nth-child(7){ transform: translateX(70px)   }
+  #de-ce .why-grid .why-card:nth-child(8){ transform: translateX(120px)  }
+  #de-ce.in .why-grid .why-card{ opacity: 1; transform: translateX(0) }
+  /* stagger — inner cards land first per row */
+  #de-ce.in .why-grid .why-card:nth-child(1){ transition-delay: .25s }
+  #de-ce.in .why-grid .why-card:nth-child(2){ transition-delay: .12s }
+  #de-ce.in .why-grid .why-card:nth-child(3){ transition-delay: .12s }
+  #de-ce.in .why-grid .why-card:nth-child(4){ transition-delay: .25s }
+  #de-ce.in .why-grid .why-card:nth-child(5){ transition-delay: .35s }
+  #de-ce.in .why-grid .why-card:nth-child(6){ transition-delay: .22s }
+  #de-ce.in .why-grid .why-card:nth-child(7){ transition-delay: .22s }
+  #de-ce.in .why-grid .why-card:nth-child(8){ transition-delay: .35s }
+
+  @media (max-width: 980px){
+    /* 2-col layout — still left/right per row, smaller offsets */
+    #de-ce .why-grid .why-card:nth-child(odd) { transform: translateX(-60px) }
+    #de-ce .why-grid .why-card:nth-child(even){ transform: translateX(60px)  }
+    #de-ce.in .why-grid .why-card{ transform: translateX(0) }
+  }
+  @media (max-width: 640px){
+    /* 1-col — just fade up */
+    #de-ce .why-grid .why-card{ transform: translateY(24px) !important }
+    #de-ce.in .why-grid .why-card{ transform: translateY(0) !important }
+  }
+
+  /* =============================
+     3D CONSTELLATION ORB — scroll-driven (3 moments + hide)
+     ============================= */
+  .orb-stage{
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:3;
+    overflow:hidden;
+  }
+  .orb-3d{
+    position:absolute;
+    /* The box stays a fixed 620px always; scale handles the resize so nodes
+       at translateZ(260px) stay in proportion to the rings around them. */
+    width:620px; height:620px;
+    right:4%; top:50%;
+    transform-origin: 100% 50%;   /* shrink toward right-center, off the page */
+    transform: translateY(-50%) scale(1);
+    perspective: 1800px;
+    will-change: transform, top, right, opacity;
+    transition: top 1.4s cubic-bezier(.22,1,.36,1),
+                right 1.4s cubic-bezier(.22,1,.36,1),
+                left 1.4s cubic-bezier(.22,1,.36,1),
+                opacity 1.1s ease,
+                transform 1.4s cubic-bezier(.22,1,.36,1);
+  }
+  .orb-aura{
+    position:absolute; inset:-30%;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,0.7) 0%, transparent 30%),
+      radial-gradient(circle at 50% 50%, rgba(232,184,201,0.6) 0%, rgba(217,184,230,0.4) 35%, transparent 65%);
+    filter: blur(34px);
+    animation: auraPulse 9s ease-in-out infinite;
+  }
+  @keyframes auraPulse{
+    0%,100%{ opacity:.9; transform:scale(1) }
+    50%   { opacity:1;  transform:scale(1.06) }
+  }
+  .orb-sphere{
+    position:absolute; inset:0;
+    transform-style: preserve-3d;
+    animation: sphereSpin 50s linear infinite;
+  }
+  @keyframes sphereSpin{
+    from{ transform: rotateX(14deg) rotateY(0deg) }
+    to  { transform: rotateX(14deg) rotateY(360deg) }
+  }
+  .orb-ring{
+    position:absolute; inset:0;
+    border-radius:50%;
+    border:1.5px solid rgba(122,74,140,0.55);
+    transform-style: preserve-3d;
+    box-shadow: 0 0 28px rgba(200,155,216,.35), inset 0 0 24px rgba(232,184,201,.18);
+  }
+  .orb-ring.r1{ transform: rotateY(0deg)   rotateX(75deg); border-color: rgba(122,74,140,0.65) }
+  .orb-ring.r2{ transform: rotateY(60deg)  rotateX(75deg); border-color: rgba(184,99,140,0.6) }
+  .orb-ring.r3{ transform: rotateY(120deg) rotateX(75deg); border-color: rgba(184,149,110,0.6) }
+  .orb-ring.r4{ transform: rotateX(0deg);   border-style: dashed; border-width:1px; border-color: rgba(74,43,85,0.32) }
+  .orb-ring.r5{ transform: rotateZ(20deg) scale(0.66); border-color: rgba(184,99,140,0.55) }
+  .orb-ring.r6{ transform: rotateY(45deg) rotateX(-65deg) scale(0.85); border-color: rgba(122,74,140,0.45); border-style: dashed }
+  .orb-ring.r7{ transform: rotateY(-30deg) rotateX(85deg) scale(1.05); border-width:1px; border-color: rgba(184,149,110,0.4) }
+
+  .orb-center{
+    position:absolute; left:50%; top:50%;
+    width:120px; height:120px;
+    border-radius:50%;
+    transform: translate(-50%,-50%);
+    background:
+      radial-gradient(circle at 35% 30%, rgba(255,255,255,1) 0%, rgba(232,184,201,0.85) 38%, rgba(200,155,216,0.5) 70%, transparent 100%);
+    box-shadow:
+      0 0 90px rgba(232,184,201,0.8),
+      0 0 40px rgba(255,255,255,0.7),
+      inset 0 0 30px rgba(255,255,255,0.85);
+    z-index: 5;
+    animation: corePulse 5s ease-in-out infinite;
+  }
+  @keyframes corePulse{
+    0%,100%{ box-shadow: 0 0 90px rgba(232,184,201,0.8), 0 0 40px rgba(255,255,255,0.7), inset 0 0 30px rgba(255,255,255,0.85) }
+    50%   { box-shadow: 0 0 120px rgba(232,184,201,0.95), 0 0 60px rgba(255,255,255,0.85), inset 0 0 30px rgba(255,255,255,0.85) }
+  }
+  .orb-core-glow{
+    position:absolute; inset:22%;
+    border-radius:50%;
+    background: radial-gradient(circle at 40% 35%, rgba(255,255,255,0.55) 0%, rgba(217,184,230,0.25) 40%, transparent 70%);
+    filter: blur(10px);
+  }
+
+  /* Each node is rendered like a tiny planet:
+     1. multi-stop radial gradient = limb darkening from a top-left light
+     2. inset shadow on the lower-right = self-shadow
+     3. ::before = atmospheric halo (soft outer glow)
+     4. ::after  = specular highlight (tiny bright dot)
+  */
+  .orb-node{
+    position:absolute; left:50%; top:50%;
+    width:14px; height:14px; margin:-7px;
+    border-radius:50%;
+    background:
+      radial-gradient(circle at 30% 26%,
+        rgba(255,255,255,0.95) 0%,
+        rgba(255,255,255,0.35) 14%,
+        var(--lavender) 50%,
+        #8a6aa5 88%,
+        #5a3b78 100%);
+    box-shadow:
+      inset -2px -3px 5px rgba(50,22,85,0.55),
+      inset 1px 1px 2px rgba(255,255,255,0.55),
+      0 0 14px rgba(200,155,216,0.7),
+      0 0 4px rgba(255,255,255,0.45);
+  }
+  .orb-node::before{
+    content:""; position:absolute; inset:-55%;
+    border-radius:50%;
+    background: radial-gradient(circle, rgba(200,155,216,0.45) 0%, rgba(200,155,216,0.18) 35%, transparent 65%);
+    pointer-events:none;
+    z-index:-1;
+  }
+  .orb-node::after{
+    content:""; position:absolute;
+    left:22%; top:18%;
+    width:28%; height:24%;
+    border-radius:50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 70%);
+    pointer-events:none;
+    filter: blur(0.4px);
+  }
+  .orb-node.lg{ width:22px; height:22px; margin:-11px }
+  .orb-node.xl{ width:32px; height:32px; margin:-16px }
+
+  .orb-node.gold{
+    background:
+      radial-gradient(circle at 30% 26%,
+        rgba(255,253,245,0.97) 0%,
+        rgba(255,243,220,0.45) 14%,
+        var(--champagne) 52%,
+        #8d6a45 92%,
+        #5e4424 100%);
+    box-shadow:
+      inset -2px -3px 5px rgba(75,48,18,0.55),
+      inset 1px 1px 2px rgba(255,255,255,0.6),
+      0 0 16px rgba(216,191,166,0.8),
+      0 0 4px rgba(255,255,255,0.5);
+  }
+  .orb-node.gold::before{
+    background: radial-gradient(circle, rgba(216,191,166,0.5) 0%, rgba(216,191,166,0.18) 35%, transparent 65%);
+  }
+  .orb-node.rose{
+    background:
+      radial-gradient(circle at 30% 26%,
+        rgba(255,250,252,0.97) 0%,
+        rgba(255,225,234,0.45) 14%,
+        var(--rose) 52%,
+        #a35c75 90%,
+        #6e3a4f 100%);
+    box-shadow:
+      inset -2px -3px 5px rgba(95,32,55,0.55),
+      inset 1px 1px 2px rgba(255,255,255,0.62),
+      0 0 16px rgba(232,184,201,0.8),
+      0 0 4px rgba(255,255,255,0.5);
+  }
+  .orb-node.rose::before{
+    background: radial-gradient(circle, rgba(232,184,201,0.5) 0%, rgba(232,184,201,0.18) 35%, transparent 65%);
+  }
+  .orb-node.amethyst{
+    background:
+      radial-gradient(circle at 30% 26%,
+        rgba(254,250,255,0.97) 0%,
+        rgba(245,230,255,0.45) 14%,
+        var(--amethyst) 50%,
+        #6e447f 92%,
+        #3f2455 100%);
+    box-shadow:
+      inset -2px -3px 5px rgba(60,28,82,0.6),
+      inset 1px 1px 2px rgba(255,255,255,0.6),
+      0 0 18px rgba(200,155,216,0.85),
+      0 0 4px rgba(255,255,255,0.5);
+  }
+  .orb-node.amethyst::before{
+    background: radial-gradient(circle, rgba(200,155,216,0.5) 0%, rgba(200,155,216,0.18) 35%, transparent 65%);
+  }
+  .orb-node.plum{
+    background:
+      radial-gradient(circle at 30% 26%,
+        rgba(245,235,255,0.9) 0%,
+        rgba(210,185,235,0.4) 14%,
+        var(--plum-soft) 55%,
+        #2d1740 95%,
+        #14081f 100%);
+    box-shadow:
+      inset -2px -3px 5px rgba(8,3,18,0.7),
+      inset 1px 1px 2px rgba(255,255,255,0.5),
+      0 0 14px rgba(110,74,122,0.65),
+      0 0 4px rgba(255,255,255,0.4);
+  }
+  .orb-node.plum::before{
+    background: radial-gradient(circle, rgba(110,74,122,0.4) 0%, rgba(110,74,122,0.14) 35%, transparent 65%);
+  }
+
+  /* label that travels with each node (inside the spinning sphere, counter-rotation handled by JS via .orb-node-label translateZ) */
+  .orb-node-tag{
+    position:absolute; left:50%; top:50%;
+    transform-style: preserve-3d;
+    pointer-events:none;
+  }
+  .orb-node-tag .lbl{
+    position:absolute; left:50%; top:50%;
+    transform: translate(-50%, calc(-50% + 18px));
+    font-family: var(--serif); font-style: italic;
+    font-size: 14px; font-weight: 500;
+    color: var(--plum);
+    background: rgba(255,255,255,0.92);
+    padding: 4px 11px; border-radius: 999px;
+    border: 1px solid rgba(217,184,230,0.6);
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+    box-shadow: 0 6px 18px -4px rgba(200,155,216,0.5), inset 0 0 0 1px rgba(255,255,255,0.7);
+    letter-spacing: .005em;
+  }
+  .orb-node-tag .lbl.is-strong{
+    font-size: 16px;
+    color: var(--plum);
+    background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(248,241,246,0.94));
+    border-color: rgba(184,99,140,0.7);
+    box-shadow: 0 8px 22px -4px rgba(200,155,216,0.6);
+  }
+
+  /* SVG overlay for fine connection lines (drawn flat on top) */
+  .orb-flat{
+    position:absolute; inset:0; pointer-events:none; z-index:4;
+  }
+
+  /* scenes — keep the box at 620px, scale + reposition seamlessly.
+     Origin is 100% 50% (right edge, vertical middle) so during ce-sunt
+     the shrinking orb tucks neatly into the right gutter without nodes
+     ever leaving the rings. */
+  .orb-stage[data-scene="hero"]    .orb-3d{
+    right: 4%; top: 50%;
+    transform: translateY(-50%) scale(1);
+    opacity:1;
+  }
+  .orb-stage[data-scene="ce-sunt"] .orb-3d{
+    right: 32px; top: 20%;
+    transform: translateY(-50%) scale(0.44);
+    opacity: .96;
+  }
+  .orb-stage[data-scene="hidden"]  .orb-3d{
+    right: 32px; top: -10%;
+    transform: translateY(-50%) scale(0.28);
+    opacity: 0; pointer-events: none;
+  }
+
+  /* labels live inside .orb-3d so they get scaled too — bump font/padding
+     so they read at the same visual size after the scale(0.44) shrink */
+  .orb-stage[data-scene="ce-sunt"] .orb-node-tag .lbl{ font-size: 26px; padding: 7px 18px; border-radius: 999px }
+  .orb-stage[data-scene="ce-sunt"] .orb-node-tag .lbl.is-strong{ font-size: 32px }
+
+  /* make room for the shrunk orb: push #ce-sunt content to the left */
+  #ce-sunt .wrap{ transition: padding-right .9s cubic-bezier(.22,1,.36,1) }
+  .orb-stage[data-scene="ce-sunt"] ~ #ce-sunt .wrap{ padding-right: 360px }
+  @media (max-width: 1100px){
+    .orb-stage[data-scene="ce-sunt"] ~ #ce-sunt .wrap{ padding-right: 280px }
+  }
+  @media (max-width: 860px){
+    .orb-stage[data-scene="ce-sunt"] ~ #ce-sunt .wrap{ padding-right: 220px }
+  }
+
+  /* highlighted nodes per scene */
+  .orb-node.is-active{
+    width:22px; height:22px; margin:-11px;
+    box-shadow: 0 0 38px rgba(200,155,216,1), 0 0 18px #fff, 0 0 8px var(--rose);
+    z-index:10;
+  }
+
+  @media (max-width:980px){
+    .orb-stage[data-scene="hero"]    .orb-3d{
+      right: -10%; top: 48%;
+      transform: translateY(-50%) scale(0.72);
+      opacity: .9;
+    }
+    .orb-stage[data-scene="ce-sunt"] .orb-3d{
+      right: -2%; top: 13%;
+      transform: translateY(-50%) scale(0.32);
+      opacity: .9;
+    }
+  }
+  @media (max-width:640px){
+    .orb-stage{ display:none }
+  }
+
+  /* hero gets a simpler "stage" look — replaces the old .field block */
+  .hero-stage{
+    position:relative;
+    aspect-ratio: 1/1;
+    width: 100%;
+    min-height: 460px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-stage .hero-micro{
+    position:absolute; left:50%; bottom:-12px; transform:translateX(-50%);
+    font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--champagne-deep); white-space:nowrap; text-align:center;
+    max-width: 90%;
+  }
+  .hero-stage .hero-pin{
+    position:absolute; padding:6px 12px; border-radius:999px;
+    background: rgba(255,255,255,.78); border: 1px solid rgba(255,255,255,.9);
+    color: var(--plum); font-family:var(--serif); font-style:italic; font-size:14px;
+    box-shadow: 0 8px 20px -6px rgba(200,155,216,.45);
+    backdrop-filter: blur(8px);
+    z-index: 4;
+  }
+  .scroll-cue{
+    margin-top: 48px; display:flex; flex-direction:column; align-items:center; gap:10px;
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.22em; text-transform:uppercase;
+    color: var(--champagne-deep);
+  }
+  .scroll-cue .line{
+    width:1px; height:42px;
+    background: linear-gradient(180deg, var(--champagne), transparent);
+    animation: scrollPulse 2.4s ease-in-out infinite;
+    transform-origin: top;
+  }
+  @keyframes scrollPulse{
+    0%,100%{ transform:scaleY(0.4); opacity:.4 }
+    50%   { transform:scaleY(1);   opacity:1 }
+  }
+
+  /* =========== NUMBERED TOKEN (intuitive mode) =========== */
+  .token.num{
+    width: 52px; height: 52px;
+    padding: 0;
+    border-radius: 50%;
+    font-family: var(--serif); font-style: italic;
+    font-size: 22px;
+    color: var(--plum);
+    background:
+      radial-gradient(circle at 35% 30%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.6) 30%, rgba(217,184,230,0.45) 70%, rgba(200,155,216,0.35) 100%);
+    border: 1px solid rgba(255,255,255,0.9);
+    box-shadow:
+      0 14px 30px -10px rgba(200,155,216,.55),
+      inset 0 0 16px rgba(255,255,255,0.7),
+      inset 0 0 0 1px rgba(217,184,230,0.5);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .token.num::before{ display:none }
+  .token.num.is-self{
+    background:
+      radial-gradient(circle at 35% 30%, #fff 0%, rgba(232,184,201,0.7) 40%, rgba(200,155,216,0.6) 90%);
+    box-shadow: 0 0 30px rgba(232,184,201,0.7), 0 14px 30px -10px rgba(200,155,216,.55), inset 0 0 14px rgba(255,255,255,.8);
+  }
+  .token.num.is-tension::after{
+    content:""; position:absolute; inset:-6px; border-radius:50%;
+    border:1px solid rgba(200,155,216,0.6); pointer-events:none;
+    animation: pulseRing 2.4s ease-in-out infinite;
+  }
+  @keyframes pulseRing{
+    0%,100%{ opacity:.3; transform:scale(0.95) }
+    50%   { opacity:.8; transform:scale(1.1) }
+  }
+  .token.num .micro{
+    position:absolute; bottom:-22px; left:50%; transform:translateX(-50%);
+    font-family:var(--mono); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+    color: var(--plum-soft); opacity:.7; font-style: normal;
+    white-space:nowrap;
+  }
+
+  /* intuitive notice banner inside left panel */
+  .intuitive-notice{
+    margin-top: 14px; padding: 12px 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(232,184,201,.18), rgba(217,184,230,.18));
+    border: 1px solid rgba(232,184,201,.4);
+    font-family: var(--serif); font-style: italic;
+    font-size: 13px; color: var(--plum);
+    line-height: 1.45;
+  }
+
+  /* =========== REVEAL section =========== */
+  .reveal-block{
+    background:
+      radial-gradient(80% 80% at 50% 0%, rgba(232,184,201,.25), transparent 60%),
+      radial-gradient(80% 80% at 50% 100%, rgba(217,184,230,.3), transparent 60%),
+      rgba(255,255,255,0.75);
+    border:1px solid rgba(255,255,255,.9);
+    border-radius: 28px;
+    padding: 48px;
+    box-shadow: var(--shadow-md);
+    text-align:center;
+  }
+  @media (max-width:640px){ .reveal-block{ padding: 32px 24px } }
+  .reveal-block h2{ margin-top: 14px }
+  .reveal-block .lede{ margin: 18px auto 0 }
+
+  .reveal-grid{
+    display:grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 44px;
+    text-align: left; align-items: center;
+  }
+  @media (max-width:860px){ .reveal-grid{ grid-template-columns: 1fr } }
+  .reveal-map{
+    position:relative; aspect-ratio: 1/1;
+    border-radius: 28px;
+    background:
+      radial-gradient(circle at 50% 50%, #fff 0%, rgba(248,241,246,.7) 45%, rgba(217,184,230,.4) 100%);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow: var(--shadow-md);
+    overflow:hidden;
+  }
+  .reveal-map .ring{ border-color: rgba(74,43,85,.08) }
+  .reveal-map .token.num{ width: 48px; height: 48px; font-size: 20px }
+
+  .legend{
+    list-style: none; padding:0; margin:0;
+    display:flex; flex-direction:column; gap: 8px;
+  }
+  .legend li{
+    display:flex; align-items:center; gap:14px;
+    padding: 12px 16px; border-radius: 14px;
+    background: rgba(255,255,255,0.75);
+    border: 1px solid var(--line-soft);
+    transition: background .3s ease, transform .3s ease;
+  }
+  .legend li:hover{ background: rgba(255,255,255,0.95); transform: translateX(2px) }
+  .legend .num{
+    width: 36px; height: 36px; border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--serif); font-style: italic; font-size: 17px;
+    color: var(--plum);
+    background:
+      radial-gradient(circle at 35% 30%, #fff 0%, rgba(232,184,201,0.5) 50%, rgba(217,184,230,0.4) 90%);
+    box-shadow: inset 0 0 10px rgba(255,255,255,.7), 0 0 14px rgba(200,155,216,0.35);
+    flex-shrink: 0;
+  }
+  .legend .name{
+    font-family: var(--serif);
+    font-size: 19px;
+    color: var(--plum);
+  }
+  .legend .role{
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--champagne-deep); margin-left: auto;
+  }
+
+  .reveal-cta-row{
+    display:flex; gap:12px; justify-content:center; margin-top: 36px; flex-wrap: wrap;
+  }
+
+  /* mobile tabs hint for tool */
+  .mobile-tabs-hint{
+    display: none; gap: 4px;
+    margin-bottom: 12px;
+    padding: 4px; border-radius: 999px;
+    background: rgba(217,184,230,0.2);
+    border: 1px solid var(--line-soft);
+  }
+  .mobile-tabs-hint button{
+    flex:1; border: 0; background: transparent;
+    padding: 8px 12px; border-radius: 999px;
+    font-size: 12px; color: var(--plum-soft); cursor: pointer;
+    font-family: var(--sans);
+  }
+  .mobile-tabs-hint button.is-on{ background: #fff; color: var(--plum); box-shadow: 0 2px 6px rgba(74,43,85,.08) }
+  @media (max-width: 880px){ .mobile-tabs-hint{ display:flex } }
+
+  /* ===========================================================
+     GUIDED WIZARD — Constellation field
+     =========================================================== */
+  .wiz{
+    background: linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,.35));
+    border:1px solid rgba(255,255,255,.9);
+    border-radius: 28px;
+    padding: 22px;
+    box-shadow: var(--shadow-lg);
+    overflow:hidden;
+  }
+  .wiz-bar{
+    display:flex; align-items:center; gap:10px;
+    padding: 6px 8px 18px;
+    border-bottom:1px solid var(--line-soft);
+    flex-wrap: wrap;
+  }
+  .wiz-bar .dot-row{
+    display:flex; gap:8px; align-items:center; flex:1; min-width:240px;
+  }
+  .wiz-step-dot{
+    display:flex; align-items:center; gap:8px;
+    font-family: var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+    color: var(--plum-soft); opacity:.55;
+    cursor:default; user-select:none;
+  }
+  .wiz-step-dot .n{
+    width:22px; height:22px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--serif); font-style:italic; font-size:12px;
+    background: #fff; border: 1px solid var(--line);
+    color: var(--plum);
+  }
+  .wiz-step-dot.is-active{ opacity:1; color: var(--plum) }
+  .wiz-step-dot.is-active .n{
+    background: var(--plum); color:#fff; border-color: var(--plum);
+    box-shadow: 0 4px 14px -4px rgba(74,43,85,.6);
+  }
+  .wiz-step-dot.is-done .n{
+    background: var(--champagne); color: var(--plum); border-color: var(--champagne);
+  }
+  .wiz-step-dot .lbl{ display:none }
+  @media (min-width: 980px){ .wiz-step-dot .lbl{ display:inline } }
+
+  .wiz-bar .count{
+    font-family: var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+    color: var(--champagne-deep);
+  }
+
+  .wiz-panel{
+    display:none;
+    padding: 28px 12px 12px;
+    animation: wizFade .5s ease;
+  }
+  .wiz-panel.is-on{ display:block }
+  @keyframes wizFade{
+    from{ opacity:0; transform: translateY(8px) }
+    to  { opacity:1; transform:none }
+  }
+  .wiz-prompt{
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(22px, 2.2vw, 30px); line-height:1.25;
+    color: var(--plum); max-width: 30ch;
+  }
+  .wiz-sub{
+    margin-top: 12px; color: var(--plum-soft); font-size:15px; line-height:1.55;
+    max-width: 56ch;
+  }
+  .wiz-foot{
+    margin-top: 28px; padding-top:18px; border-top:1px solid var(--line-soft);
+    display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+  }
+  .wiz-back{
+    border:0; background:transparent; cursor:pointer;
+    color: var(--plum-soft); font-size:13.5px; font-family:var(--sans);
+    padding: 10px 4px;
+  }
+  .wiz-back:hover{ color:var(--plum) }
+  .wiz-next{
+    border:0; cursor:pointer;
+    background: linear-gradient(135deg, var(--plum), #5C2F6A);
+    color: #fff; font-size:14px; font-family:var(--sans); font-weight:500;
+    padding: 14px 26px; border-radius:999px;
+    display:inline-flex; align-items:center; gap:10px;
+    box-shadow: 0 14px 30px -10px rgba(74,43,85,.55);
+    transition: transform .15s ease, opacity .15s ease;
+  }
+  .wiz-next:hover{ transform: translateY(-1px) }
+  .wiz-next[disabled]{ opacity:.4; cursor:not-allowed; transform:none }
+  .wiz-next .arrow{ width:14px; height:14px }
+
+  /* === step 1: theme === */
+  .theme-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    margin-top: 22px;
+  }
+  @media (max-width:780px){ .theme-grid{ grid-template-columns: repeat(2,1fr) } }
+  @media (max-width:480px){ .theme-grid{ grid-template-columns: 1fr } }
+  .theme-card{
+    text-align:left; cursor:pointer;
+    padding: 22px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.7);
+    border:1px solid rgba(255,255,255,.9);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    display:flex; flex-direction:column; gap:8px;
+    box-shadow: var(--shadow-sm);
+  }
+  .theme-card:hover{ transform: translateY(-2px); box-shadow: var(--shadow-md) }
+  .theme-card.is-on{
+    border-color: var(--amethyst);
+    box-shadow: 0 0 0 1px var(--amethyst), var(--shadow-md);
+    background: linear-gradient(135deg, rgba(232,184,201,.18), rgba(217,184,230,.18));
+  }
+  .theme-card .glyph{
+    width:38px; height:38px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--lavender));
+    box-shadow: inset 0 0 12px rgba(255,255,255,.6);
+    margin-bottom: 4px;
+  }
+  .theme-card.t-iubire .glyph{ background: radial-gradient(circle at 35% 30%, #fff, var(--rose) 60%) }
+  .theme-card.t-bani .glyph,
+  .theme-card.t-business .glyph{ background: radial-gradient(circle at 35% 30%, #fff, var(--champagne)) }
+  .theme-card.t-trauma .glyph,
+  .theme-card.t-copil .glyph{ background: radial-gradient(circle at 35% 30%, #fff, var(--amethyst)) }
+  .theme-card h4{ font-family:var(--serif); font-size:21px; color:var(--plum); margin:0 }
+  .theme-card p{ font-size:13.5px; color: var(--plum-soft); line-height:1.5; margin:0 }
+
+  /* === step 2: element picker === */
+  .pick-wrap{ margin-top: 22px }
+  .pick-grid{
+    display:flex; flex-wrap:wrap; gap: 8px;
+  }
+  .pick-chip{
+    cursor:pointer;
+    padding: 10px 16px; border-radius: 999px;
+    background: rgba(255,255,255,.75);
+    border:1px solid var(--line);
+    font-size:14px; color: var(--plum);
+    font-family: var(--sans);
+    display:inline-flex; align-items:center; gap:8px;
+    transition: all .15s ease;
+  }
+  .pick-chip:hover{ background:#fff; transform: translateY(-1px) }
+  .pick-chip.is-on{
+    background: var(--plum); color:#fff; border-color: var(--plum);
+    box-shadow: 0 6px 18px -6px rgba(74,43,85,.5);
+  }
+  .pick-chip .x{ font-family: var(--mono); font-size:11px; opacity:.7 }
+  .pick-count{
+    margin-top: 18px;
+    display:flex; align-items:center; gap:14px;
+    font-family: var(--mono); font-size:11.5px; letter-spacing:.18em; text-transform:uppercase;
+    color: var(--champagne-deep);
+  }
+  .pick-count .bar{
+    flex:1; max-width: 240px;
+    height:4px; border-radius:999px;
+    background: rgba(74,43,85,.08); overflow:hidden;
+  }
+  .pick-count .bar .fill{
+    height:100%; width:0;
+    background: linear-gradient(90deg, var(--lavender), var(--rose));
+    transition: width .35s ease;
+  }
+  .pick-custom{
+    margin-top: 14px; display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .pick-custom input{
+    flex:1; min-width: 200px;
+    padding: 10px 16px; border-radius:999px;
+    border:1px dashed var(--line); background: transparent;
+    font-family: var(--sans); font-size: 13.5px; color: var(--plum);
+  }
+  .pick-custom input:focus{ outline: 1px solid var(--amethyst); background:#fff }
+  .pick-custom .btn-add{
+    border:0; cursor:pointer;
+    background: rgba(217,184,230,.3); color: var(--plum);
+    padding: 10px 18px; border-radius:999px;
+    font-size:13px; font-family: var(--sans);
+  }
+
+  /* === step 3,6: placement field === */
+  .field-wrap{
+    margin-top: 22px;
+    position: relative;
+    aspect-ratio: 1.35/1;
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at 50% 50%, #fff 0%, rgba(248,241,246,.7) 45%, rgba(217,184,230,.4) 100%);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow: var(--shadow-md);
+    overflow:hidden;
+  }
+  @media (max-width:640px){ .field-wrap{ aspect-ratio: 1/1 } }
+  .field-wrap .ring{ border-color: rgba(74,43,85,.10) }
+  .field-wrap .field-label{
+    position:absolute; top:14px; left:18px;
+    font-family: var(--mono); font-size:10.5px; letter-spacing:.2em; text-transform:uppercase;
+    color: var(--champagne-deep);
+    z-index: 4;
+  }
+  .field-wrap .field-hint{
+    position:absolute; bottom:14px; left:0; right:0; text-align:center;
+    font-family: var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase;
+    color: var(--plum-soft);
+    pointer-events:none;
+  }
+  .field-wrap .placed-line{
+    position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+  }
+  .ftoken{
+    position:absolute; transform: translate(-50%,-50%);
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--serif); font-style: italic; font-size: 24px;
+    color: var(--plum);
+    background:
+      radial-gradient(circle at 35% 30%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.6) 30%, rgba(217,184,230,0.45) 70%, rgba(200,155,216,0.35) 100%);
+    border: 1px solid rgba(255,255,255,0.9);
+    box-shadow:
+      0 14px 30px -10px rgba(200,155,216,.55),
+      inset 0 0 16px rgba(255,255,255,0.7);
+    cursor: grab; user-select:none; touch-action:none;
+    transition: box-shadow .2s ease, transform .2s ease;
+  }
+  .ftoken:hover{ box-shadow: 0 18px 38px -10px rgba(200,155,216,.65), inset 0 0 16px rgba(255,255,255,0.7) }
+  .ftoken.is-self{
+    background:
+      radial-gradient(circle at 35% 30%, #fff 0%, rgba(232,184,201,0.75) 40%, rgba(200,155,216,0.6) 90%);
+    box-shadow: 0 0 30px rgba(232,184,201,0.7), 0 14px 30px -10px rgba(200,155,216,.55), inset 0 0 14px rgba(255,255,255,.8);
+    cursor: default;
+  }
+  .ftoken.is-self::after{
+    content: "Tu"; position:absolute; bottom:-22px; left:50%; transform:translateX(-50%);
+    font-family: var(--mono); font-size: 10px; letter-spacing:.18em; text-transform:uppercase;
+    color: var(--plum-soft); font-style: normal;
+    white-space:nowrap;
+  }
+  .ftoken.is-focus{ outline: 2px solid var(--amethyst); outline-offset: 6px; animation: ftFocus 2s ease-in-out infinite }
+  @keyframes ftFocus{
+    0%,100%{ box-shadow: 0 0 28px rgba(200,155,216,.6), 0 14px 30px -10px rgba(200,155,216,.55), inset 0 0 14px rgba(255,255,255,.8) }
+    50%   { box-shadow: 0 0 50px rgba(200,155,216,1),   0 14px 30px -10px rgba(200,155,216,.55), inset 0 0 14px rgba(255,255,255,.8) }
+  }
+  .ftoken.is-revealed{
+    width: 72px; height: 72px; font-size: 16px;
+    flex-direction: column; gap: 0;
+    padding: 6px;
+  }
+  .ftoken.is-revealed .rname{ font-family: var(--sans); font-style: normal; font-size:10.5px; color: var(--plum); margin-top:2px; letter-spacing: .02em; text-align:center; line-height:1.1 }
+  .ftoken.is-revealed .rnum{ font-family: var(--serif); font-style:italic; font-size:22px; line-height:1 }
+
+  /* === step 4,7: feelings === */
+  .feel-grid{
+    display:grid; grid-template-columns: repeat(2,1fr); gap: 14px;
+    margin-top: 22px;
+  }
+  @media (max-width:780px){ .feel-grid{ grid-template-columns: 1fr } }
+  .feel-card{
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.7);
+    border:1px solid rgba(255,255,255,.9);
+    display:flex; gap: 14px; align-items:flex-start;
+  }
+  .feel-card .nub{
+    width: 44px; height: 44px; border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--serif); font-style: italic; font-size: 20px;
+    color: var(--plum);
+    background:
+      radial-gradient(circle at 35% 30%, #fff 0%, rgba(232,184,201,0.5) 50%, rgba(217,184,230,0.4) 90%);
+    box-shadow: inset 0 0 10px rgba(255,255,255,.7), 0 0 14px rgba(200,155,216,0.35);
+    flex-shrink: 0;
+  }
+  .feel-card.is-self .nub{ background: radial-gradient(circle at 35% 30%, #fff, var(--rose) 50%, var(--lavender)) }
+  .feel-card .body{ flex:1; min-width:0 }
+  .feel-card label{
+    font-family: var(--mono); font-size: 10.5px; letter-spacing:.18em; text-transform:uppercase;
+    color: var(--champagne-deep);
+  }
+  .feel-card textarea{
+    width:100%; margin-top: 8px;
+    min-height: 64px; resize: vertical;
+    border:1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px;
+    font-family: var(--sans); font-size: 14px; color: var(--plum);
+    background: #fff; line-height: 1.45;
+  }
+  .feel-card textarea:focus{ outline: 1px solid var(--amethyst); border-color: var(--amethyst) }
+  .feel-card .placeholder-prompt{
+    font-family: var(--serif); font-style: italic; color: var(--plum-soft); font-size:13px;
+    margin-top: 6px;
+  }
+
+  /* === step 5: focus === */
+  .focus-block{
+    margin-top: 22px;
+    display:grid; grid-template-columns: 220px 1fr; gap: 28px; align-items:center;
+    padding: 26px;
+    border-radius: 22px;
+    background:
+      radial-gradient(120% 100% at 0% 0%, rgba(232,184,201,.3), transparent 50%),
+      radial-gradient(120% 100% at 100% 100%, rgba(217,184,230,.35), transparent 50%),
+      rgba(255,255,255,.7);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow: var(--shadow-md);
+  }
+  @media (max-width:780px){ .focus-block{ grid-template-columns: 1fr; text-align:center } }
+  .focus-orb{
+    width: 180px; height: 180px; justify-self:center;
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--serif); font-style: italic; font-size: 88px;
+    color: var(--plum);
+    background:
+      radial-gradient(circle at 35% 30%, #fff 0%, rgba(232,184,201,0.8) 40%, rgba(200,155,216,0.55) 90%);
+    box-shadow:
+      0 0 60px rgba(232,184,201,0.7),
+      0 0 30px rgba(255,255,255,0.7),
+      inset 0 0 20px rgba(255,255,255,.85);
+    position:relative;
+    animation: focusPulse 4s ease-in-out infinite;
+  }
+  @keyframes focusPulse{
+    0%,100%{ transform: scale(1) }
+    50%   { transform: scale(1.04) }
+  }
+  .focus-orb::before{
+    content:""; position:absolute; inset:-14px; border-radius:50%;
+    border: 1.5px dashed rgba(122,74,140,0.4);
+    animation: focusRingSpin 30s linear infinite;
+  }
+  @keyframes focusRingSpin{
+    from{ transform: rotate(0) } to{ transform: rotate(360deg) }
+  }
+  .focus-prompt{
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(22px, 2vw, 28px); line-height: 1.3;
+    color: var(--plum);
+  }
+  .focus-sub{ margin-top: 14px; color: var(--plum-soft); font-size:15px; line-height:1.55 }
+
+  /* === step 8: reveal === */
+  .reveal-stage{
+    margin-top: 22px;
+    display:grid; grid-template-columns: 1.1fr 1fr; gap: 28px;
+    align-items: stretch;
+  }
+  @media (max-width:980px){ .reveal-stage{ grid-template-columns: 1fr } }
+  .reveal-stage .field-wrap{ margin-top: 0; aspect-ratio: 1.05/1 }
+  .reveal-stage .field-wrap .ftoken{ cursor:default }
+
+  .analysis{
+    padding: 28px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.78);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow: var(--shadow-md);
+    display:flex; flex-direction:column; gap: 14px;
+    position:relative; overflow:hidden;
+  }
+  .analysis h3{ font-size: 24px }
+  .analysis .obs-line{
+    font-family: var(--serif); font-size: 17px; line-height: 1.35; color: var(--plum);
+    padding: 14px 16px;
+    border-left: 2px solid var(--champagne);
+    background: linear-gradient(90deg, rgba(216,191,166,.12), transparent);
+    border-radius: 0 12px 12px 0;
+  }
+  .lock-strip{
+    position: relative;
+    margin-top: 6px;
+    border-radius: 18px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.88) 60%, rgba(255,255,255,1) 100%);
+    padding: 4px 0 0;
+    overflow:hidden;
+  }
+  .lock-strip .blurred{
+    filter: blur(5px);
+    opacity: .65;
+    pointer-events:none;
+    padding: 14px 18px 36px;
+    font-family: var(--serif); font-style:italic; color: var(--plum);
+    font-size:16px; line-height:1.5;
+  }
+  .lock-cta{
+    position:relative;
+    margin-top: -14px;
+    padding: 18px 18px 20px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(255,255,255,.85), #fff);
+    border-top: 1px solid var(--line-soft);
+    border-radius: 0 0 18px 18px;
+  }
+  .lock-cta .lock-icon{
+    width: 36px; height:36px; margin: 0 auto 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--plum), #5C2F6A);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 10px 24px -8px rgba(74,43,85,.5);
+  }
+  .lock-cta .lock-icon svg{ width:18px; height:18px; color:#fff }
+  .lock-cta h4{ font-family:var(--serif); font-size:20px; color: var(--plum); margin: 0 }
+  .lock-cta p{ margin: 8px auto 16px; max-width: 44ch; font-size:13.5px; color: var(--plum-soft); line-height:1.55 }
+  .lock-cta .btn-row{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap }
+  .lock-cta .btn-row .btn{ padding: 12px 22px; font-size:13.5px }
+
+  .reveal-list{
+    list-style:none; padding:0; margin:8px 0 0;
+    display:grid; grid-template-columns: repeat(2,1fr); gap:8px;
+  }
+  @media (max-width: 540px){ .reveal-list{ grid-template-columns: 1fr } }
+  .reveal-list li{
+    display:flex; align-items:center; gap: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(248,241,246,.7);
+    border:1px solid var(--line-soft);
+  }
+  .reveal-list .n{
+    width: 28px; height:28px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif); font-style:italic; font-size:14px; color: var(--plum);
+    background: radial-gradient(circle at 35% 30%, #fff, rgba(232,184,201,.5));
+    flex-shrink:0;
+  }
+  .reveal-list .nm{ font-family:var(--serif); font-size:16px; color: var(--plum) }
+
+  /* disclaimer for guidance vs consult */
+  .wiz-disclaimer{
+    margin-top: 18px;
+    font-size: 12.5px; color: var(--plum-soft); line-height:1.5;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(216,191,166,.18);
+    border: 1px solid rgba(216,191,166,.4);
+  }
+  .wiz-disclaimer strong{ color: var(--plum); font-weight:500 }
+
+  /* ===========================================================
+     POP — feedback on every interactive element
+     =========================================================== */
+  button, .btn, a.btn, .nav-cta, .wiz-next, .wiz-back, .interpret-btn,
+  .btn-add, .add-custom, .pick-chip, .theme-card, .chip, .pill,
+  .stage-tabs button, .stage-foot .tools button, .mobile-tabs-hint button,
+  .pathway, .why-card, .acc-card .btn-line, .footer-grid a, .nav-links a,
+  .num-orb, .token, .ftoken, .lock-cta .btn{
+    transition: transform .22s cubic-bezier(.34,1.56,.64,1),
+                box-shadow .22s ease,
+                background .22s ease,
+                border-color .22s ease,
+                color .22s ease,
+                opacity .22s ease;
+  }
+  button:not(:disabled):active,
+  .btn:active, a.btn:active, .nav-cta:active,
+  .wiz-next:not([disabled]):active, .wiz-back:active, .interpret-btn:active,
+  .btn-add:active, .add-custom:active, .pick-chip:active, .theme-card:active,
+  .chip:active, .pill:active,
+  .stage-tabs button:active, .stage-foot .tools button:active,
+  .mobile-tabs-hint button:active,
+  .pathway:active, .why-card:active,
+  .lock-cta .btn:active{
+    transform: scale(0.95) !important;
+    transition: transform .08s ease;
+  }
+  /* primary CTA breathing pulse */
+  @keyframes ctaPulse{
+    0%,100%{ box-shadow: 0 16px 40px -16px rgba(74,43,85,.55), inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 0 rgba(122,74,140,0) }
+    50%   { box-shadow: 0 16px 40px -16px rgba(74,43,85,.55), inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 10px rgba(122,74,140,0.05) }
+  }
+  .hero-ctas .btn-primary,
+  .nav-cta{
+    animation: ctaPulse 3s ease-in-out infinite;
+  }
+  /* ripple-style hover lift for primary CTA */
+  .hero-ctas .btn-primary:hover,
+  .nav-cta:hover{
+    transform: translateY(-2px) scale(1.03);
+    animation-play-state: paused;
+  }
+  /* tiny pop-in keyframe for reveal items (additive — not replacing existing reveal logic) */
+  @keyframes popIn{
+    0%   { opacity:0; transform: translateY(8px) scale(.96) }
+    60%  { opacity:1; transform: translateY(-2px) scale(1.02) }
+    100% { opacity:1; transform: none }
+  }
+  .reveal.in.pop{ animation: popIn .55s cubic-bezier(.34,1.56,.64,1) both }
+
+  /* feelings 2-column layout (map + descriptions) */
+  .feel-layout{
+    display:grid; grid-template-columns: 1.05fr 1fr; gap: 22px; margin-top: 22px;
+    align-items: start;
+  }
+  @media (max-width: 980px){ .feel-layout{ grid-template-columns: 1fr } }
+  .feel-layout .field-host{
+    position: sticky; top: 88px;
+  }
+  @media (max-width: 980px){ .feel-layout .field-host{ position: static } }
+  .feel-layout .feel-grid{
+    display:flex; flex-direction:column; gap:12px;
+    margin-top: 0;
+    max-height: none;
+  }
+  .feel-layout .feel-card textarea{ min-height: 56px }
+  .feel-layout .field-wrap{ margin-top: 0 }
+  .field-host{ min-height: 1px }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="mark"></span>
+      <span class="name">Constelații <em>Sistemice</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#ce-sunt">Ce sunt</a>
+      <a href="#explorezi">Ce explorezi</a>
+      <a href="#alege">Alege o temă</a>
+      <a href="#cum">Cum funcționează</a>
+      <a href="#pret">Acces</a>
+    </nav>
+    <a class="nav-cta" href="#tool">Începe o constelație gratuit</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 3D constellation orb — fixed, scroll-driven, 3 moments + hide -->
+<div class="orb-stage" id="orbStage" data-scene="hero" aria-hidden="true">
+  <div class="orb-3d">
+    <div class="orb-aura"></div>
+    <div class="orb-sphere">
+      <div class="orb-ring r1"></div>
+      <div class="orb-ring r2"></div>
+      <div class="orb-ring r3"></div>
+      <div class="orb-ring r4"></div>
+      <div class="orb-ring r5"></div>
+      <div class="orb-ring r6"></div>
+      <div class="orb-ring r7"></div>
+
+      <!-- nodes positioned on a virtual sphere via 3D translations -->
+      <span class="orb-node xl amethyst" data-key="eu"     style="transform: rotateY(0deg)   translateZ(0px)"></span>
+      <span class="orb-node lg rose"     data-key="mama"   style="transform: rotateY(20deg)  rotateX(-40deg) translateZ(260px)"></span>
+      <span class="orb-node lg gold"     data-key="tata"   style="transform: rotateY(-30deg) rotateX(-30deg) translateZ(260px)"></span>
+      <span class="orb-node lg rose"     data-key="iubire" style="transform: rotateY(80deg)  rotateX(-10deg) translateZ(260px)"></span>
+      <span class="orb-node lg gold"     data-key="bani"   style="transform: rotateY(-90deg) rotateX(20deg)  translateZ(260px)"></span>
+      <span class="orb-node lg rose"     data-key="copil"  style="transform: rotateY(40deg)  rotateX(40deg)  translateZ(260px)"></span>
+      <span class="orb-node lg gold"     data-key="neam"   style="transform: rotateY(-50deg) rotateX(50deg)  translateZ(260px)"></span>
+      <span class="orb-node lg amethyst" data-key="frica"  style="transform: rotateY(140deg) rotateX(-20deg) translateZ(260px)"></span>
+      <span class="orb-node lg plum"     data-key="rusine" style="transform: rotateY(200deg) rotateX(30deg)  translateZ(260px)"></span>
+      <span class="orb-node lg amethyst" data-key="trauma" style="transform: rotateY(260deg) rotateX(-15deg) translateZ(260px)"></span>
+      <span class="orb-node lg plum"     data-key="vina"   style="transform: rotateY(-150deg) rotateX(-50deg) translateZ(260px)"></span>
+      <span class="orb-node lg rose"     data-key="familie" style="transform: rotateY(110deg) rotateX(70deg)  translateZ(260px)"></span>
+
+      <!-- secondary outer nodes -->
+      <span class="orb-node amethyst" style="transform: rotateY(15deg)   rotateX(60deg)   translateZ(260px); opacity:.85"></span>
+      <span class="orb-node gold"     style="transform: rotateY(-75deg)  rotateX(-60deg)  translateZ(260px); opacity:.85"></span>
+      <span class="orb-node rose"     style="transform: rotateY(160deg)  rotateX(15deg)   translateZ(260px); opacity:.85"></span>
+      <span class="orb-node"          style="transform: rotateY(240deg)  rotateX(-45deg)  translateZ(260px); opacity:.8"></span>
+      <span class="orb-node"          style="transform: rotateY(-120deg) rotateX(45deg)   translateZ(260px); opacity:.8"></span>
+      <span class="orb-node"          style="transform: rotateY(60deg)   rotateX(-65deg)  translateZ(260px); opacity:.8"></span>
+
+      <!-- inner constellation cluster -->
+      <span class="orb-node rose"     style="transform: rotateY(30deg)   rotateX(20deg)  translateZ(160px); opacity:.75"></span>
+      <span class="orb-node amethyst" style="transform: rotateY(-80deg)  rotateX(-20deg) translateZ(160px); opacity:.75"></span>
+      <span class="orb-node gold"     style="transform: rotateY(170deg)  rotateX(40deg)  translateZ(160px); opacity:.75"></span>
+      <span class="orb-node"          style="transform: rotateY(-100deg) rotateX(60deg)  translateZ(180px); opacity:.7"></span>
+      <span class="orb-node rose"     style="transform: rotateY(220deg)  rotateX(-25deg) translateZ(140px); opacity:.7"></span>
+      <span class="orb-node amethyst" style="transform: rotateY(-40deg)  rotateX(75deg)  translateZ(170px); opacity:.7"></span>
+
+      <div class="orb-core-glow"></div>
+    </div>
+    <div class="orb-center"></div>
+
+    <!-- 2D pinned labels around the orb (do not rotate) -->
+    <div class="orb-flat" id="orbLabels">
+      <span class="orb-node-tag" style="left:50%; top:50%"><span class="lbl is-strong">Eu</span></span>
+      <span class="orb-node-tag" style="left:18%; top:14%"><span class="lbl">Mama</span></span>
+      <span class="orb-node-tag" style="left:82%; top:16%"><span class="lbl">Tata</span></span>
+      <span class="orb-node-tag" style="left:8%;  top:42%"><span class="lbl">Iubire</span></span>
+      <span class="orb-node-tag" style="left:92%; top:44%"><span class="lbl">Bani</span></span>
+      <span class="orb-node-tag" style="left:14%; top:76%"><span class="lbl">Copilul</span></span>
+      <span class="orb-node-tag" style="left:86%; top:78%"><span class="lbl">Neamul</span></span>
+      <span class="orb-node-tag" style="left:50%; top:8%"><span class="lbl">Frica</span></span>
+      <span class="orb-node-tag" style="left:50%; top:92%"><span class="lbl">Trauma</span></span>
+      <span class="orb-node-tag" style="left:30%; top:32%"><span class="lbl">Rușine</span></span>
+      <span class="orb-node-tag" style="left:70%; top:34%"><span class="lbl">Vină</span></span>
+      <span class="orb-node-tag" style="left:30%; top:68%"><span class="lbl">Familie</span></span>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Constelații sistemice ghidate</span>
+      <h1 style="margin-top:18px">Vindecă <em>trauma</em> din neam.</h1>
+      <p class="hero-sub">Înțelege ce porți, ce repeți și ce poți reașeza în familie, iubire, bani și relații. Un spațiu simbolic pentru tiparele invizibile din povestea ta.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#tool">Începe o constelație gratuit
+          <svg class="arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+        <a class="btn btn-ghost" href="#ce-sunt">Ce sunt constelațiile sistemice?</a>
+      </div>
+      <div class="hero-reassure">
+        <span class="dot"></span>
+        Fără cont. Fără presiune. Doar un spațiu ghidat de claritate.
+      </div>
+      <p class="hero-tag">Fiecare punct spune o poveste. Fiecare distanță arată o dinamică.</p>
+      <div class="scroll-cue">
+        <span>Coboară pentru a descoperi sistemul invizibil</span>
+        <span class="line"></span>
+      </div>
+    </div>
+
+    <div class="reveal" style="position:relative">
+      <div class="hero-stage" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="ce-sunt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Ce sunt constelațiile <em style="font-family:var(--serif); font-style:italic">sistemice?</em></h2>
+      <p class="lede">O metodă simbolică prin care poți observa relațiile invizibile dintre tine, familie, bani, iubire, părinți, copii, parteneri sau evenimente importante. Prin poziționarea unor elemente într‑un câmp vizual, apar dinamici, blocaje, loialități și tipare pe care poate nu le‑ai conștientizat până acum.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card tint-rose reveal">
+        <span class="glyph"></span>
+        <h3>Vezi tiparele</h3>
+        <p>Observi ce se repetă în viața ta, chiar dacă persoanele sau situațiile par diferite.</p>
+      </div>
+      <div class="card tint-amethyst reveal">
+        <span class="glyph"></span>
+        <h3>Înțelegi blocajul</h3>
+        <p>Privești dintr‑o perspectivă nouă relațiile, fricile, distanțele și loialitățile din sistemul tău.</p>
+      </div>
+      <div class="card tint-champagne reveal">
+        <span class="glyph"></span>
+        <h3>Reașezi simbolic</h3>
+        <p>Primești întrebări, fraze de integrare și sugestii de reașezare pentru mai multă claritate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="explorezi" class="sec-bg-warm">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Ce poți explora <em style="font-style:italic">printr‑o constelație?</em></h2>
+      <p class="lede">Zonele care cer cel mai des să fie privite. Alege‑o pe cea care te cheamă cel mai tare — nu trebuie să le rezolvi pe toate odată.</p>
+    </div>
+    <div class="explore">
+      <div class="card reveal"><h4>Familie & neam</h4><p>Când iubirea, vinovăția sau loialitățile față de mama, tata, frați sau strămoși îți conduc încă alegerile.</p></div>
+      <div class="card reveal"><h4>Iubire & relații</h4><p>Când repeți aceeași durere în iubire, chiar dacă partenerii se schimbă, sau când nu poți să primești apropiere.</p></div>
+      <div class="card reveal"><h4>Bani & succes</h4><p>Când muncești mult, dar ceva nevăzut pare să te oprească să primești, să crești sau să te bucuri de ce ai.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="alege">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Alege constelația <em style="font-style:italic">care te cheamă</em></h2>
+      <p class="lede">Șase porți de intrare. Aceeași inimă a procesului: vezi, înțelegi, reașezi. Fiecare temă deschide o bibliotecă proprie de elemente și întrebări.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="pathway reveal">
+        <span class="label">I · Familie</span>
+        <h3>Constelație de Familie</h3>
+        <p>Explorează dinamica dintre tine, mama, tata, frați, surori, bunici, copii, persoane excluse sau povești nespuse din sistem.</p>
+        <a class="cta" href="#tool">Începe constelația de familie <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+      </article>
+
+      <article class="pathway reveal">
+        <span class="label">II · Iubire</span>
+        <h3>Constelație pentru Relații</h3>
+        <p>Înțelege ce se activează în iubire, de ce repeți aceleași tipare și ce parte din tine caută vindecare.</p>
+        <a class="cta" href="#tool">Explorează relația <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+      </article>
+
+      <article class="pathway reveal">
+        <span class="label">III · Resurse</span>
+        <h3>Constelație pentru Bani & Succes</h3>
+        <p>Observă relația ta cu banii, succesul, munca, rușinea de a primi, vinovăția sau loialitatea față de lipsă.</p>
+        <a class="cta" href="#tool">Explorează banii <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="cum" class="reveal-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Cum funcționează <em style="font-style:italic">experiența</em></h2>
+      <p class="lede">Șase pași simpli. Întâi așezi din intuiție — fără să știi cine este cine. Abia la final descoperi ce reprezintă fiecare element. Ritmul este al tău.</p>
+    </div>
+
+    <div class="steps" style="grid-template-columns: repeat(6,1fr)">
+      <div class="step">
+        <span class="n">Pas I</span>
+        <h4>Alegi tema</h4>
+        <p>Familie, iubire, bani, business, copil interior sau traumă de neam.</p>
+      </div>
+      <div class="step">
+        <span class="n">Pas II</span>
+        <h4>Platforma pregătește elementele</h4>
+        <p>Primești un set relevant pentru tema aleasă — dar în modul intuitiv nu vezi cine este cine.</p>
+      </div>
+      <div class="step">
+        <span class="n">Pas III</span>
+        <h4>Așezi intuitiv</h4>
+        <p>Tragi elementele numerotate în câmp, fără să analizezi. Doar simți unde le este locul.</p>
+      </div>
+      <div class="step">
+        <span class="n">Pas IV</span>
+        <h4>Reașezi dacă simți</h4>
+        <p>Poți muta elementele până când imaginea pare mai adevărată pentru tine.</p>
+      </div>
+      <div class="step">
+        <span class="n">Pas V</span>
+        <h4>Descoperi cine este fiecare</h4>
+        <p>Abia la final, platforma îți dezvăluie ce reprezintă fiecare număr din câmp.</p>
+      </div>
+      <div class="step">
+        <span class="n">Pas VI</span>
+        <h4>Primești interpretarea</h4>
+        <p>Sistemul observă distanțele, direcțiile, excluderile, apropierile și relațiile centrale.</p>
+      </div>
+    </div>
+
+    <p class="footnote">
+      Această platformă nu înlocuiește terapia sau consultul de specialitate. Este un spațiu de introspecție, claritate și explorare simbolică.
+    </p>
+  </div>
+</section>
+
+
+<section id="tool">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Câmpul <em style="font-style:italic">constelației tale</em></h2>
+      <p class="lede">Un proces ghidat în 7 pași. Alegi tema, alegi elementele, le așezi intuitiv ca numere, descrii ce simți, te concentrezi, reașezi — și la final descoperi cine este în spatele fiecărui număr.</p>
+    </div>
+
+    <div class="wiz reveal" id="constWizard" aria-live="polite">
+      <div class="wiz-bar">
+        <div class="dot-row" id="wizDots"></div>
+        <span class="count" id="wizCount">Pas 1 din 7</span>
+      </div>
+
+      <!-- STEP 1: theme -->
+      <div class="wiz-panel is-on" data-step="1">
+        <p class="eyebrow">Pasul 1 · Alege tema</p>
+        <h3 class="wiz-prompt" style="margin-top:10px">Ce zonă din viața ta vrei să privești astăzi?</h3>
+        <p class="wiz-sub">Nu trebuie să le rezolvi pe toate odată. Alege ce te cheamă cel mai tare.</p>
+        <div class="theme-grid" id="themeGrid"></div>
+        <div class="wiz-foot">
+          <span></span>
+          <button class="wiz-next" id="next1" disabled>Continuă
+            <svg class="arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: pick elements -->
+      <div class="wiz-panel" data-step="2">
+        <p class="eyebrow"><span id="t2Theme">Tema</span> · Pasul 2</p>
+        <h3 class="wiz-prompt" style="margin-top:10px">Cine sau ce intră în constelația ta?</h3>
+        <p class="wiz-sub">Alege între 3 și 7 elemente. Pot fi persoane (mama, bunica, copil) sau realități (banii, frica, business-ul, o decizie). Nu te grăbi.</p>
+
+        <div class="pick-wrap">
+          <div class="pick-grid" id="pickGrid"></div>
+          <div class="pick-custom">
+            <input id="pickCustom" placeholder="Adaugă propriul element (ex: bunica paternă, un proiect, o frică)" maxlength="40" />
+            <button class="btn-add" id="pickAdd" type="button">＋ Adaugă</button>
+          </div>
+          <div class="pick-count">
+            <span id="pickCountLabel">0 elemente alese · minim 3</span>
+            <div class="bar"><div class="fill" id="pickBar"></div></div>
+          </div>
+        </div>
+
+        <div class="wiz-foot">
+          <button class="wiz-back" data-back>← Înapoi</button>
+          <button class="wiz-next" id="next2" disabled>Continuă spre câmp
+            <svg class="arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: first placement -->
+      <div class="wiz-panel" data-step="3">
+        <p class="eyebrow">Pasul 3 · Așezare intuitivă</p>
+        <h3 class="wiz-prompt" style="margin-top:10px">Tu ești în centru. Așază restul așa cum simți.</h3>
+        <p class="wiz-sub">Vezi doar numere, nu nume. Trage fiecare element în câmp — aproape, departe, în spate, în lateral. Corpul știe înaintea minții.</p>
+
+        <div class="field-host" id="fieldHost3" style="margin-top:22px">
+          <div class="field-wrap" id="field1">
+            <span class="field-label">Câmpul tău · identități ascunse</span>
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+            <svg class="placed-line" id="lines1" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+            <span class="field-hint">Trage numerele · 1 ești tu</span>
+          </div>
+        </div>
+
+        <div class="wiz-foot">
+          <button class="wiz-back" data-back>← Înapoi</button>
+          <button class="wiz-next" data-next>Am terminat de așezat
+            <svg class="arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 4: first feelings -->
+      <div class="wiz-panel" data-step="4">
+        <p class="eyebrow">Pasul 4 · Ce simți pentru fiecare</p>
+        <h3 class="wiz-prompt" style="margin-top:10px">Privește câmpul tău. Descrie ce simți față de fiecare număr.</h3>
+        <p class="wiz-sub">Nu analiza. Spune simplu ce apare — căldură, distanță, frică, dor, ușurare, indiferență. Harta rămâne activă: o poți ajusta în timp ce scrii.</p>
+
+        <div class="feel-layout">
+          <div class="field-host" id="fieldHost4"></div>
+          <div class="feel-grid" id="feelGrid1"></div>
+        </div>
+
+        <div class="wiz-foot">
+          <button class="wiz-back" data-back>← Înapoi</button>
+          <button class="wiz-next" id="next4" data-next>Continuă
+            <svg class="arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 5: focus -->
+      <div class="wiz-panel" data-step="5">
+        <p class="eyebrow">Pasul 5 · Concentrare</p>
+        <h3 class="wiz-prompt" style="margin-top:10px">Acum, oprește-te puțin la un singur element.</h3>
+        <div class="focus-block">
+          <div class="focus-orb" id="focusNum">?</div>
+          <div>
+            <p class="focus-prompt" id="focusPrompt">Concentrează-te pe numărul <strong id="focusN">?</strong>. Respiră. Nu îl analiza — doar privește-l.</p>
+            <p class="focus-sub" id="focusSub">Indiferent dacă este o persoană, o situație sau o emoție, lasă-l să existe acolo unde l-ai pus. Observă ce se ridică în corp.</p>
+            <p class="focus-sub" style="font-style:italic">Stai cu el ~30 de secunde înainte să continui.</p>
+          </div>
+        </div>
+
+        <div class="wiz-foot">
+          <button class="wiz-back" data-back>← Înapoi</button>
+          <button class="wiz-next" data-next>Sunt gata să reașez
+            <svg class="arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 6: reposition -->
+      <div class="wiz-panel" data-step="6">
+        <p class="eyebrow">Pasul 6 · Reașezare</p>
+        <h3 class="wiz-prompt" style="margin-top:10px">După ce ai stat cu acel element, reașază tot câmpul.</h3>
+        <p class="wiz-sub">Lasă mâna să mute. Apropie ce simți să apropii. Îndepărtează ce simți să îndepărtezi. Nu compara cu prima imagine.</p>
+
+        <div class="field-host" id="fieldHost6" style="margin-top:22px">
+          <div class="field-wrap" id="field2">
+            <span class="field-label">Reașezare · a doua imagine</span>
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+            <svg class="placed-line" id="lines2" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+            <span class="field-hint">Mută numerele · 1 ești tu</span>
+          </div>
+        </div>
+
+        <div class="wiz-foot">
+          <button class="wiz-back" data-back>← Înapoi</button>
+          <button class="wiz-next" data-next>Am terminat reașezarea
+            <svg class="arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 7: second feelings -->
+      <div class="wiz-panel" data-step="7">
+        <p class="eyebrow">Pasul 7 · Ce simți acum</p>
+        <h3 class="wiz-prompt" style="margin-top:10px">Aceleași două întrebări, după reașezare.</h3>
+        <p class="wiz-sub">Privește noua imagine. Ce a schimbat reașezarea? Ce simți acum față de fiecare număr? Harta rămâne activă — o poți încă ajusta.</p>
+
+        <div class="feel-layout">
+          <div class="field-host" id="fieldHost7"></div>
+          <div class="feel-grid" id="feelGrid2"></div>
+        </div>
+
+        <div class="wiz-foot">
+          <button class="wiz-back" data-back>← Înapoi</button>
+          <button class="wiz-next" id="next7" data-next>Dezvăluie constelația
+            <svg class="arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 8: reveal + partial analysis -->
+      <div class="wiz-panel" data-step="8">
+        <p class="eyebrow">Final · Dezvăluirea</p>
+        <h3 class="wiz-prompt" style="margin-top:10px">Iată cine a fost în spatele fiecărui număr.</h3>
+        <p class="wiz-sub">Privește unde le-ai așezat — fără să știi. Asta arată unde corpul tău plasează această poveste, nu mintea.</p>
+
+        <div class="reveal-stage">
+          <div class="field-wrap" id="fieldReveal">
+            <span class="field-label">Constelația ta · dezvăluită</span>
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+            <svg class="placed-line" id="linesReveal" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+          </div>
+
+          <div class="analysis">
+            <span class="eyebrow">Citirea ta simbolică · gratuit</span>
+            <h3>Ce s-a arătat în câmpul tău</h3>
+            <p class="obs-line" id="obsLine">Așezările tale spun o poveste despre apropieri, distanțe și ceea ce stă între tine și viața ta.</p>
+
+            <ul class="reveal-list" id="revealList"></ul>
+
+            <div class="lock-strip">
+              <div class="blurred">
+                Distanța dintre tine și „████████” sugerează o loialitate inconștientă față de o poveste de ████████ din ███████. Mișcarea de la prima la a doua așezare arată că ████████████ își caută alt loc, mai aproape de ██████. Pentru o reașezare simbolică completă, recomandăm să privim ████████████████████████████████████████.
+              </div>
+              <div class="lock-cta">
+                <span class="lock-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v6H3z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </span>
+                <h4>Citirea completă a constelației tale</h4>
+                <p>Continuarea analizei, sugestia de reașezare, frazele de integrare și ghidajul personalizat sunt în accesul complet sau într-o consultație live.</p>
+                <div class="btn-row">
+                  <a class="btn btn-primary" href="#pret">Deblochează analiza completă</a>
+                  <a class="btn btn-ghost" href="#">Programează o consultație live</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="wiz-disclaimer">
+              <strong>Important:</strong> această citire este un ghidaj de introspecție. Nu înlocuiește terapia sau o consultație live. Dacă simți că este nevoie de aprofundare, recomandăm o ședință 1:1 cu un facilitator.
+            </div>
+          </div>
+        </div>
+
+        <div class="wiz-foot">
+          <button class="wiz-back" id="wizRestart" type="button">↺ Începe o nouă constelație</button>
+          <a class="wiz-next" href="#pret">Vezi accesul complet
+            <svg class="arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="de-ce" class="reveal-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>De ce avem nevoie de <em style="font-style:italic">constelații sistemice?</em></h2>
+      <p class="lede">Pentru că uneori problema nu începe cu noi. Uneori purtăm frici, rușine, loialități, blocaje sau dureri care vin din povești mai vechi decât viața noastră. Constelațiile sistemice nu îți dau vina pe familie — îți arată unde s‑a rupt fluxul iubirii, al banilor, al apartenenței sau al libertății personale.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card"><span class="dot"></span>Când simți că repeți aceeași poveste.</div>
+      <div class="why-card"><span class="dot"></span>Când iubirea doare la fel.</div>
+      <div class="why-card"><span class="dot"></span>Când banii vin și pleacă.</div>
+      <div class="why-card"><span class="dot"></span>Când nu îți găsești locul.</div>
+      <div class="why-card"><span class="dot"></span>Când simți că porți ceva ce nu e al tău.</div>
+      <div class="why-card"><span class="dot"></span>Când succesul te sperie.</div>
+      <div class="why-card"><span class="dot"></span>Când nu poți să primești.</div>
+      <div class="why-card"><span class="dot"></span>Când familia încă trăiește prin alegerile tale.</div>
+    </div>
+  </div>
+</section>
+
+
+<section id="recenzii" style="padding-bottom: 60px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Fiecare poveste <em style="font-style:italic">este unică!</em></h2>
+      <p class="lede">Mărturii ale celor care au explorat o constelație și au lăsat ceva să se miște în interior. Tiparele se recunosc între ele — chiar dacă fiecare drum arată altfel.</p>
+    </div>
+  </div>
+
+  <div class="reviews reveal" id="reviewsMarquee">
+    <div class="marquee" id="reviewsTrack">
+      <!-- track 1 -->
+      <article class="review-card">
+        <span class="stars" aria-label="5 din 5">★★★★★</span>
+        <p class="quote">Am intrat să „încerc” și am rămas două ore. Când am văzut unde am așezat Mama, am început să plâng. Nu trist — eliberator. Ceva s-a recunoscut.</p>
+        <div class="who">
+          <span class="avatar">A</span>
+          <span class="meta"><span class="name">Andreea M.</span><span class="sub">București · iubire & familie</span></span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <span class="stars" aria-label="5 din 5">★★★★★</span>
+        <p class="quote">Aveam aceeași discuție cu tata de 20 de ani. După constelația despre bani, am văzut că nu cu el vorbeam, ci cu bunicul lui. Conversațiile s-au schimbat de la sine.</p>
+        <div class="who">
+          <span class="avatar b">R</span>
+          <span class="meta"><span class="name">Radu D.</span><span class="sub">Cluj · bani & succes</span></span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <span class="stars" aria-label="5 din 5">★★★★★</span>
+        <p class="quote">Frumos că nu te judecă nimeni. Eu nu m-am simțit pregătită pentru terapeut, dar aici am putut să stau singură cu povestea mea, în ritmul meu.</p>
+        <div class="who">
+          <span class="avatar c">I</span>
+          <span class="meta"><span class="name">Ioana P.</span><span class="sub">Iași · prima constelație</span></span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <span class="stars" aria-label="5 din 5">★★★★★</span>
+        <p class="quote">Modul intuitiv m-a dat pe spate. Așezi numere fără să știi cine cine e, și totuși inima recunoaște. Lucrurile pe care le-am simțit s-au confirmat când s-au revelat numele.</p>
+        <div class="who">
+          <span class="avatar d">M</span>
+          <span class="meta"><span class="name">Mihai C.</span><span class="sub">Timișoara · mod intuitiv</span></span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <span class="stars" aria-label="5 din 5">★★★★★</span>
+        <p class="quote">Am explorat tema „copilul nenăscut” pe care nu o adusesem nicăieri în terapie. Aici am avut spațiul. Frază de reașezare pe care mi-a dat-o o repet și acum.</p>
+        <div class="who">
+          <span class="avatar b">E</span>
+          <span class="meta"><span class="name">Elena V.</span><span class="sub">Brașov · neam & doliu</span></span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <span class="stars" aria-label="5 din 5">★★★★★</span>
+        <p class="quote">Credeam că „nu cred” în astfel de lucruri. Am intrat din curiozitate. Am ieșit cu o claritate pe care n-o aveam de luni de zile. Nu trebuie să crezi — trebuie să vezi.</p>
+        <div class="who">
+          <span class="avatar c">S</span>
+          <span class="meta"><span class="name">Sorin B.</span><span class="sub">Sibiu · sceptic, apoi nu</span></span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <span class="stars" aria-label="5 din 5">★★★★★</span>
+        <p class="quote">Mi-a plăcut că nu îți dă răspunsuri. Îți pune întrebări care merg adânc. M-am trezit cu insight-uri a doua zi, la cafea, fără să le mai caut.</p>
+        <div class="who">
+          <span class="avatar">C</span>
+          <span class="meta"><span class="name">Cristina T.</span><span class="sub">Constanța · iubire</span></span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <span class="stars" aria-label="5 din 5">★★★★★</span>
+        <p class="quote">Am refăcut aceeași constelație după trei luni. Ce s-a schimbat în câmp era exact ce se schimbase în viața mea. E un fel de oglindă onestă.</p>
+        <div class="who">
+          <span class="avatar d">L</span>
+          <span class="meta"><span class="name">Laura G.</span><span class="sub">Oradea · revenire</span></span>
+        </div>
+      </article>
+
+      <!-- duplicate track for seamless loop -->
+      <article class="review-card" aria-hidden="true">
+        <span class="stars">★★★★★</span>
+        <p class="quote">Am intrat să „încerc” și am rămas două ore. Când am văzut unde am așezat Mama, am început să plâng. Nu trist — eliberator. Ceva s-a recunoscut.</p>
+        <div class="who">
+          <span class="avatar">A</span>
+          <span class="meta"><span class="name">Andreea M.</span><span class="sub">București · iubire & familie</span></span>
+        </div>
+      </article>
+
+      <article class="review-card" aria-hidden="true">
+        <span class="stars">★★★★★</span>
+        <p class="quote">Aveam aceeași discuție cu tata de 20 de ani. După constelația despre bani, am văzut că nu cu el vorbeam, ci cu bunicul lui. Conversațiile s-au schimbat de la sine.</p>
+        <div class="who">
+          <span class="avatar b">R</span>
+          <span class="meta"><span class="name">Radu D.</span><span class="sub">Cluj · bani & succes</span></span>
+        </div>
+      </article>
+
+      <article class="review-card" aria-hidden="true">
+        <span class="stars">★★★★★</span>
+        <p class="quote">Frumos că nu te judecă nimeni. Eu nu m-am simțit pregătită pentru terapeut, dar aici am putut să stau singură cu povestea mea, în ritmul meu.</p>
+        <div class="who">
+          <span class="avatar c">I</span>
+          <span class="meta"><span class="name">Ioana P.</span><span class="sub">Iași · prima constelație</span></span>
+        </div>
+      </article>
+
+      <article class="review-card" aria-hidden="true">
+        <span class="stars">★★★★★</span>
+        <p class="quote">Modul intuitiv m-a dat pe spate. Așezi numere fără să știi cine cine e, și totuși inima recunoaște. Lucrurile pe care le-am simțit s-au confirmat când s-au revelat numele.</p>
+        <div class="who">
+          <span class="avatar d">M</span>
+          <span class="meta"><span class="name">Mihai C.</span><span class="sub">Timișoara · mod intuitiv</span></span>
+        </div>
+      </article>
+
+      <article class="review-card" aria-hidden="true">
+        <span class="stars">★★★★★</span>
+        <p class="quote">Am explorat tema „copilul nenăscut” pe care nu o adusesem nicăieri în terapie. Aici am avut spațiul. Frază de reașezare pe care mi-a dat-o o repet și acum.</p>
+        <div class="who">
+          <span class="avatar b">E</span>
+          <span class="meta"><span class="name">Elena V.</span><span class="sub">Brașov · neam & doliu</span></span>
+        </div>
+      </article>
+
+      <article class="review-card" aria-hidden="true">
+        <span class="stars">★★★★★</span>
+        <p class="quote">Credeam că „nu cred” în astfel de lucruri. Am intrat din curiozitate. Am ieșit cu o claritate pe care n-o aveam de luni de zile. Nu trebuie să crezi — trebuie să vezi.</p>
+        <div class="who">
+          <span class="avatar c">S</span>
+          <span class="meta"><span class="name">Sorin B.</span><span class="sub">Sibiu · sceptic, apoi nu</span></span>
+        </div>
+      </article>
+
+      <article class="review-card" aria-hidden="true">
+        <span class="stars">★★★★★</span>
+        <p class="quote">Mi-a plăcut că nu îți dă răspunsuri. Îți pune întrebări care merg adânc. M-am trezit cu insight-uri a doua zi, la cafea, fără să le mai caut.</p>
+        <div class="who">
+          <span class="avatar">C</span>
+          <span class="meta"><span class="name">Cristina T.</span><span class="sub">Constanța · iubire</span></span>
+        </div>
+      </article>
+
+      <article class="review-card" aria-hidden="true">
+        <span class="stars">★★★★★</span>
+        <p class="quote">Am refăcut aceeași constelație după trei luni. Ce s-a schimbat în câmp era exact ce se schimbase în viața mea. E un fel de oglindă onestă.</p>
+        <div class="who">
+          <span class="avatar d">L</span>
+          <span class="meta"><span class="name">Laura G.</span><span class="sub">Oradea · revenire</span></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section id="acces" class="reveal-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Poți începe <em style="font-style:italic">fără cont.</em></h2>
+      <p class="lede">Nu trebuie să creezi un cont ca să explorezi o constelație. Intri, alegi tema, așezi elementele și primești ghidarea. Dacă vrei să salvezi istoricul sau să revii asupra constelațiilor tale, contul este opțional.</p>
+    </div>
+
+    <div class="no-acc">
+      <div class="acc-card primary">
+        <span class="eyebrow" style="color:rgba(216,191,166,.9)">Recomandat pentru început</span>
+        <h3 style="margin-top:6px; color:#fff">Continuă fără cont</h3>
+        <p style="color:rgba(255,255,255,.78)">Pentru o primă explorare rapidă. Intri direct în câmp, fără pași intermediari.</p>
+        <a class="btn-line" href="#tool">Începe constelația →</a>
+      </div>
+      <div class="acc-card">
+        <span class="eyebrow">Pentru aprofundare</span>
+        <h3>Creează cont pentru istoric</h3>
+        <p>Pentru a salva constelațiile, frazele de reașezare și insight‑urile tale. Te poți întoarce oricând.</p>
+        <a class="btn-line" href="#">Creează cont (opțional) →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="pret">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Alege cât de profund <em style="font-style:italic">vrei să explorezi.</em></h2>
+      <p class="lede">Două căi simple. Niciuna nu e mai bună decât cealaltă — depinde unde te afli azi.</p>
+    </div>
+
+    <div class="pricing">
+      <div class="plan reveal">
+        <span class="plan-tag">Plan I · gratuit</span>
+        <h3>Prima constelație</h3>
+        <div class="price">0 EUR <small>/ explorare</small></div>
+        <ul>
+          <li>1 constelație ghidată</li>
+          <li>Bibliotecă de elemente de bază</li>
+          <li>Interpretare simbolică de bază</li>
+          <li>Fără cont necesar</li>
+        </ul>
+        <a class="btn btn-ghost" href="#tool" style="align-self:flex-start; margin-top:10px">Începe gratuit</a>
+      </div>
+
+      <div class="plan premium reveal">
+        <span class="plan-tag">Plan II · spațiu complet</span>
+        <h3>Spațiu complet de explorare</h3>
+        <div class="price">10–15 EUR <small>/ lună</small></div>
+        <ul>
+          <li>Constelații nelimitate</li>
+          <li>Bibliotecă extinsă de elemente</li>
+          <li>Interpretări mai profunde și fraze de integrare</li>
+          <li>Sugestii de reașezare simbolică</li>
+          <li>Mod constelație intuitivă</li>
+          <li>Istoric personal · posibilitate de salvare</li>
+          <li>Audio ghidat pentru integrare</li>
+        </ul>
+        <a class="btn btn-primary" href="#" style="align-self:flex-start; margin-top:10px">Accesează spațiul complet
+          <svg class="arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <div class="wrap">
+    <div class="final reveal">
+      <span class="eyebrow">Începe</span>
+      <h2 style="margin-top:14px">Începe cu <em style="font-style:italic">întrebarea</em> care te cheamă cel mai tare.</h2>
+      <p>Familie. Iubire. Bani. Neam. Corp. Direcție. Uneori, claritatea începe când vezi imaginea completă.</p>
+      <a class="btn btn-primary" href="#tool">Începe prima constelație
+        <svg class="arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+      <p style="margin-top:22px; font-size:13px; color:var(--plum-soft)">Fără cont. Fără presiune. Doar un spațiu ghidat de claritate.</p>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="foot-col">
+        <a class="brand" href="#top" style="margin-bottom:14px">
+          <span class="mark"></span>
+          <span class="name">Constelații <em>Sistemice</em></span>
+        </a>
+        <p style="color:var(--plum-soft); font-size:13.5px; max-width:32ch; margin-top:14px">Un spațiu sacru, digital, pentru tiparele invizibile din familie, iubire, bani și neam.</p>
+      </div>
+      <div class="foot-col">
+        <h6>Despre</h6>
+        <ul>
+          <li><a href="#ce-sunt">Ce sunt constelațiile sistemice</a></li>
+          <li><a href="#alege">Tipuri de constelații</a></li>
+          <li><a href="#cum">Cum funcționează</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Acces</h6>
+        <ul>
+          <li><a href="#acces">Începe fără cont</a></li>
+          <li><a href="#pret">Spațiu complet</a></li>
+          <li><a href="#tool">Câmpul constelației</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Legal</h6>
+        <ul>
+          <li><a href="#">Termeni & confidențialitate</a></li>
+          <li><a href="#">Disclaimer</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer">
+      Această platformă este un instrument de introspecție și explorare simbolică. Nu înlocuiește terapia, consilierea psihologică, tratamentul medical sau consultul de specialitate. Dacă treci printr‑o perioadă dificilă, te rugăm să cauți sprijinul unui specialist.
+    </p>
+  </div>
+</footer>
+
+</main>
+
+<script>
+  const io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* sections that should re-animate every time you scroll back to them */
+  const ioReplay = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting && e.intersectionRatio > 0.15){
+        e.target.classList.add('in');
+      } else if(!e.isIntersecting){
+        e.target.classList.remove('in');
+      }
+    });
+  },{threshold:[0, 0.15, 0.3], rootMargin:'0px 0px -80px 0px'});
+  document.querySelectorAll('.reveal-section').forEach(function(el){ ioReplay.observe(el); });
+
+  const iv = document.getElementById('intuitiveVis');
+  if(iv){
+    for(let i=0;i<60;i++){
+      const s = document.createElement('span');
+      s.className='star';
+      s.style.left = Math.random()*100 + '%';
+      s.style.top  = Math.random()*100 + '%';
+      s.style.opacity = (0.2 + Math.random()*0.6).toFixed(2);
+      s.style.transform = 'scale(' + (0.6+Math.random()*1.6).toFixed(2) + ')';
+      iv.appendChild(s);
+    }
+  }
+
+  function makeDraggable(container, selector){
+    container.querySelectorAll(selector).forEach(function(el){
+      let dragging=false, ox=0, oy=0;
+      el.addEventListener('pointerdown', function(e){
+        const r = el.getBoundingClientRect();
+        dragging=true;
+        ox = e.clientX - r.left - r.width/2;
+        oy = e.clientY - r.top - r.height/2;
+        el.style.transition='none';
+        el.style.animation='none';
+        el.style.cursor='grabbing';
+        el.style.zIndex = '10';
+        el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener('pointermove', function(e){
+        if(!dragging) return;
+        const cr = container.getBoundingClientRect();
+        const nx = ((e.clientX - ox - cr.left) / cr.width) * 100;
+        const ny = ((e.clientY - oy - cr.top) / cr.height) * 100;
+        el.style.left = Math.max(6, Math.min(94, nx)) + '%';
+        el.style.top  = Math.max(6, Math.min(94, ny)) + '%';
+      });
+      const end = function(){ dragging=false; el.style.cursor='grab'; };
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointercancel', end);
+    });
+  }
+  const heroField = document.getElementById('heroField');
+  if(heroField) makeDraggable(heroField, '.orb');
+  const tool = document.querySelector('#constellationTool .stage-canvas');
+  if(tool) makeDraggable(tool, '.token');
+
+  document.querySelectorAll('.tool-side .chip').forEach(function(ch){
+    ch.addEventListener('click', function(){
+      document.querySelectorAll('.tool-side .chip').forEach(function(c){ c.classList.remove('is-on'); });
+      ch.classList.add('is-on');
+    });
+  });
+  document.querySelectorAll('.stage-tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.stage-tabs button').forEach(function(x){ x.classList.remove('is-on'); });
+      b.classList.add('is-on');
+    });
+  });
+
+  /* ===========================================================
+     ORB SCENE CONTROLLER
+     2 moments, then disappears:
+       1) hero    — big, on the right of viewport
+       2) ce-sunt — shrinks to corner, content makes room
+       3) hidden  — gone before "Ce poți explora..."
+     =========================================================== */
+  (function(){
+    const stage = document.getElementById('orbStage');
+    if(!stage) return;
+
+    const secCeSunt = document.getElementById('ce-sunt');
+    const secExplor = document.getElementById('explorezi');
+    if(!secCeSunt || !secExplor) return;
+
+    let current = 'hero';
+    function setScene(name){
+      if(current === name) return;
+      current = name;
+      stage.setAttribute('data-scene', name);
+    }
+
+    function update(){
+      const vh = window.innerHeight;
+      const trigger = vh * 0.55;
+      const ceSuntY = secCeSunt.getBoundingClientRect().top;
+      const explorY = secExplor.getBoundingClientRect().top;
+
+      if(explorY < trigger){
+        setScene('hidden');
+      } else if(ceSuntY < trigger){
+        setScene('ce-sunt');
+      } else {
+        setScene('hero');
+      }
+    }
+
+    let ticking = false;
+    function onScroll(){
+      if(!ticking){
+        requestAnimationFrame(function(){ update(); ticking = false; });
+        ticking = true;
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  })();
+
+  /* ===========================================================
+     CONSTELLATION WIZARD — guided 7-step flow
+     =========================================================== */
+  (function(){
+    const wiz = document.getElementById('constWizard');
+    if(!wiz) return;
+
+    // ---------- DATA ----------
+    const THEMES = [
+      { id:'familie',  cls:'t-familie',  name:'Familie',         tagline:'Mama, tata, frați, copii, neamul tău.',
+        pool:['Mama','Tata','Fratele','Sora','Bunica maternă','Bunicul matern','Bunica paternă','Bunicul patern','Copilul tău','Soțul/Soția','Persoana exclusă','Secretul familiei','Strămoșii','Casa părintească'] },
+      { id:'iubire',   cls:'t-iubire',   name:'Iubire & Relații', tagline:'Tipare care se repetă în iubire.',
+        pool:['Partenerul actual','Fostul partener','Mama','Tata','Copilul interior','Frica de a iubi','Frica de a pierde','Atracția','Distanța','Iubirea însăși','Sexualitatea','Promisiunea neîmplinită'] },
+      { id:'bani',     cls:'t-bani',     name:'Bani & Succes',    tagline:'Relația cu resursele și abundența.',
+        pool:['Banii','Munca','Succesul','Mama','Tata','Bunicii','Rușinea de a primi','Vinovăția','Lipsa','Abundența','Cariera','Datoria moștenită'] }
+    ];
+
+    // ---------- STATE ----------
+    const state = {
+      step: 1,
+      themeId: null,
+      picked: [],        // array of element names (does NOT include "Tu")
+      mapping: [],       // mapping[number] = element name; number 1 = "Tu"
+      pos1: {},          // pos1[number] = {x%, y%}
+      pos2: {},
+      feel1: {},         // feel1[number] = text
+      feel2: {},
+      focusN: null
+    };
+
+    // ---------- HELPERS ----------
+    function shuffle(arr){
+      const a = arr.slice();
+      for(let i=a.length-1; i>0; i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function $(sel, root){ return (root||wiz).querySelector(sel); }
+    function $$(sel, root){ return Array.from((root||wiz).querySelectorAll(sel)); }
+
+    // ---------- STEP NAVIGATION ----------
+    const TOTAL = 7; // step 8 = reveal (count as "final", show 7/7 done)
+    function placeField(fieldNum, stepN){
+      const f = document.getElementById('field' + fieldNum);
+      const host = document.getElementById('fieldHost' + stepN);
+      if(f && host && f.parentNode !== host) host.appendChild(f);
+    }
+    function setStep(n){
+      state.step = n;
+      $$('.wiz-panel').forEach(function(p){
+        p.classList.toggle('is-on', Number(p.dataset.step) === n);
+      });
+      // host field DOM in the right slot so the map stays active across steps
+      if(n === 3) placeField(1, 3);
+      if(n === 4) placeField(1, 4);
+      if(n === 6) placeField(2, 6);
+      if(n === 7) placeField(2, 7);
+
+      $('#wizCount').textContent = n <= TOTAL ? ('Pas ' + n + ' din ' + TOTAL) : 'Final';
+      // rebuild dots
+      const dots = $('#wizDots');
+      dots.innerHTML = '';
+      for(let i=1; i<=TOTAL; i++){
+        const d = document.createElement('span');
+        d.className = 'wiz-step-dot' + (i===n?' is-active':(i<n?' is-done':''));
+        d.innerHTML = '<span class="n">'+i+'</span>';
+        dots.appendChild(d);
+      }
+      // scroll into view if necessary
+      const tool = document.getElementById('tool');
+      const rect = tool.getBoundingClientRect();
+      if(rect.top < -50 || rect.top > window.innerHeight*0.6){
+        tool.scrollIntoView({ behavior:'smooth', block:'start' });
+      }
+    }
+
+    wiz.addEventListener('click', function(e){
+      const back = e.target.closest('[data-back]');
+      const next = e.target.closest('[data-next]');
+      if(back){ setStep(Math.max(1, state.step - 1)); }
+      else if(next){
+        const cur = state.step;
+        if(cur === 3){ buildFeelGrid(1); }
+        if(cur === 5){ ensureField2(); }
+        if(cur === 6){ buildFeelGrid(2); }
+        if(cur === 7){ buildReveal(); }
+        setStep(cur + 1);
+      }
+    });
+
+    // ---------- STEP 1: THEME ----------
+    (function buildThemes(){
+      const grid = $('#themeGrid');
+      THEMES.forEach(function(t){
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'theme-card ' + t.cls;
+        card.dataset.id = t.id;
+        card.innerHTML =
+          '<span class="glyph"></span>' +
+          '<h4>'+t.name+'</h4>' +
+          '<p>'+t.tagline+'</p>';
+        card.addEventListener('click', function(){
+          $$('.theme-card').forEach(function(c){ c.classList.remove('is-on'); });
+          card.classList.add('is-on');
+          state.themeId = t.id;
+          state.picked = [];
+          $('#next1').disabled = false;
+          buildPickGrid();
+        });
+        grid.appendChild(card);
+      });
+    })();
+    $('#next1').addEventListener('click', function(){
+      if(!state.themeId) return;
+      const theme = THEMES.find(function(t){return t.id===state.themeId});
+      $('#t2Theme').textContent = theme.name;
+      setStep(2);
+    });
+
+    // ---------- STEP 2: PICK ELEMENTS ----------
+    function buildPickGrid(){
+      const grid = $('#pickGrid');
+      const theme = THEMES.find(function(t){return t.id===state.themeId});
+      grid.innerHTML = '';
+      theme.pool.forEach(function(name){
+        addPickChip(name, false);
+      });
+      updatePickCount();
+    }
+    function addPickChip(name, isCustom){
+      const grid = $('#pickGrid');
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'pick-chip';
+      chip.dataset.name = name;
+      chip.textContent = name;
+      if(isCustom){
+        const x = document.createElement('span');
+        x.className = 'x';
+        x.textContent = ' (al tău)';
+        chip.appendChild(x);
+      }
+      chip.addEventListener('click', function(){
+        toggleElement(name, chip);
+      });
+      grid.appendChild(chip);
+      return chip;
+    }
+    function toggleElement(name, chip){
+      const idx = state.picked.indexOf(name);
+      if(idx >= 0){
+        state.picked.splice(idx, 1);
+        chip.classList.remove('is-on');
+      } else if(state.picked.length < 7){
+        state.picked.push(name);
+        chip.classList.add('is-on');
+      }
+      // invalidate downstream state since the set of elements changed
+      invalidateAfterPick();
+      updatePickCount();
+    }
+    function invalidateAfterPick(){
+      state.mapping = [];
+      state.pos1 = {};
+      state.pos2 = {};
+      state.feel1 = {};
+      state.feel2 = {};
+      state.focusN = null;
+    }
+    function updatePickCount(){
+      const n = state.picked.length;
+      const lbl = n + ' element' + (n===1?'':'e') + ' alese · ' + (n < 3 ? ('minim 3') : (n >= 7 ? 'maxim atins' : (n + ' din maxim 7')));
+      $('#pickCountLabel').textContent = lbl;
+      $('#pickBar').style.width = Math.min(100, (n/7)*100) + '%';
+      $('#next2').disabled = n < 3;
+    }
+    $('#pickAdd').addEventListener('click', function(){
+      const inp = $('#pickCustom');
+      const v = (inp.value || '').trim();
+      if(!v) return;
+      // avoid duplicates
+      if($$('.pick-chip').some(function(c){return c.dataset.name === v})) return;
+      const chip = addPickChip(v, true);
+      // auto-select if room
+      if(state.picked.length < 7){
+        state.picked.push(v);
+        chip.classList.add('is-on');
+        invalidateAfterPick();
+      }
+      inp.value = '';
+      updatePickCount();
+    });
+    $('#pickCustom').addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); $('#pickAdd').click(); }
+    });
+    $('#next2').addEventListener('click', function(){
+      if(state.picked.length < 3) return;
+      ensureMapping();
+      ensureField1();
+      setStep(3);
+    });
+
+    function ensureMapping(){
+      if(state.mapping.length) return;
+      const shuffled = shuffle(state.picked);
+      state.mapping = ['', 'Tu'];
+      shuffled.forEach(function(name){ state.mapping.push(name); });
+    }
+    function ensureField1(){
+      if(Object.keys(state.pos1).length) return;
+      initField($('#field1'), 'pos1');
+    }
+    function ensureField2(){
+      if(Object.keys(state.pos2).length) return;
+      initField($('#field2'), 'pos2');
+    }
+
+    // ---------- STEPS 3 & 6: FIELD (drag) ----------
+    function initField(fieldEl, positionsKey){
+      fieldEl.innerHTML = '';
+      // re-add static decoration
+      const lbl = document.createElement('span');
+      lbl.className = 'field-label';
+      lbl.textContent = positionsKey === 'pos1' ? 'Câmpul tău · identități ascunse' : 'Reașezare · a doua imagine';
+      fieldEl.appendChild(lbl);
+      ['ring-1','ring-2','ring-3'].forEach(function(r){
+        const d = document.createElement('div');
+        d.className = 'ring ' + r;
+        fieldEl.appendChild(d);
+      });
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS,'svg');
+      svg.setAttribute('class','placed-line');
+      svg.setAttribute('viewBox','0 0 100 100');
+      svg.setAttribute('preserveAspectRatio','none');
+      fieldEl.appendChild(svg);
+      const hint = document.createElement('span');
+      hint.className = 'field-hint';
+      hint.textContent = positionsKey === 'pos1' ? 'Trage numerele · 1 ești tu' : 'Mută numerele · 1 ești tu';
+      fieldEl.appendChild(hint);
+
+      const total = state.mapping.length - 1; // numbers 1..N
+      const positions = state[positionsKey];
+
+      for(let num = 1; num <= total; num++){
+        const tok = document.createElement('div');
+        tok.className = 'ftoken' + (num===1 ? ' is-self' : '');
+        tok.dataset.num = String(num);
+        tok.textContent = String(num);
+
+        // default position
+        let p = positions[num];
+        if(!p){
+          if(num === 1){
+            p = { x:50, y:50 };
+          } else {
+            // distribute around the center on the left edge initially (so user pulls in)
+            // place along top edge first time, allowing user to pull in
+            if(positionsKey === 'pos1'){
+              const cols = Math.min(total-1, 6);
+              const i = num - 2;
+              const xs = 18 + (i / Math.max(1, cols-1)) * 64;
+              p = { x: xs, y: 12 };
+            } else {
+              // copy from pos1 for re-arrange
+              p = state.pos1[num] ? { x: state.pos1[num].x, y: state.pos1[num].y } : { x: 50, y: 50 };
+            }
+          }
+          positions[num] = p;
+        }
+        tok.style.left = p.x + '%';
+        tok.style.top  = p.y + '%';
+        fieldEl.appendChild(tok);
+
+        if(num !== 1){ makeDrag(tok, fieldEl, positionsKey, num); }
+      }
+      drawLinesFor(positionsKey);
+    }
+    function initField1(){ initField($('#field1'), 'pos1'); }
+
+    function makeDrag(tok, container, positionsKey, num){
+      let dragging=false, ox=0, oy=0;
+      tok.addEventListener('pointerdown', function(e){
+        const r = tok.getBoundingClientRect();
+        dragging = true;
+        ox = e.clientX - r.left - r.width/2;
+        oy = e.clientY - r.top - r.height/2;
+        tok.style.cursor = 'grabbing';
+        tok.style.zIndex = '10';
+        tok.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      });
+      tok.addEventListener('pointermove', function(e){
+        if(!dragging) return;
+        const cr = container.getBoundingClientRect();
+        const nx = ((e.clientX - ox - cr.left) / cr.width) * 100;
+        const ny = ((e.clientY - oy - cr.top) / cr.height) * 100;
+        const cx = Math.max(6, Math.min(94, nx));
+        const cy = Math.max(6, Math.min(94, ny));
+        tok.style.left = cx + '%';
+        tok.style.top  = cy + '%';
+        state[positionsKey][num] = { x: cx, y: cy };
+        drawLinesFor(positionsKey);
+      });
+      function endDrag(){ dragging=false; tok.style.cursor='grab'; }
+      tok.addEventListener('pointerup', endDrag);
+      tok.addEventListener('pointercancel', endDrag);
+    }
+
+    function drawLinesFor(positionsKey){
+      const fieldId = positionsKey === 'pos1' ? '#field1' : '#field2';
+      const svg = $(fieldId + ' .placed-line');
+      if(!svg) return;
+      const positions = state[positionsKey];
+      const self = positions[1];
+      if(!self) return;
+      const ns = 'http://www.w3.org/2000/svg';
+      svg.innerHTML =
+        '<defs><linearGradient id="rl_'+positionsKey+'" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="#C89BD8" stop-opacity="0.55"></stop>' +
+        '<stop offset="100%" stop-color="#E8B8C9" stop-opacity="0.35"></stop>' +
+        '</linearGradient></defs>';
+      Object.keys(positions).forEach(function(k){
+        const n = Number(k);
+        if(n === 1) return;
+        const p = positions[n];
+        const line = document.createElementNS(ns,'line');
+        line.setAttribute('x1', self.x);
+        line.setAttribute('y1', self.y);
+        line.setAttribute('x2', p.x);
+        line.setAttribute('y2', p.y);
+        line.setAttribute('stroke','url(#rl_'+positionsKey+')');
+        line.setAttribute('stroke-width','0.35');
+        svg.appendChild(line);
+      });
+    }
+
+    // ---------- STEPS 4 & 7: FEELINGS ----------
+    function buildFeelGrid(pass){
+      const grid = pass === 1 ? $('#feelGrid1') : $('#feelGrid2');
+      const store = pass === 1 ? state.feel1 : state.feel2;
+      grid.innerHTML = '';
+      const total = state.mapping.length - 1;
+      // include self too — what do you feel about yourself in this constellation?
+      for(let num = 1; num <= total; num++){
+        const card = document.createElement('div');
+        card.className = 'feel-card' + (num===1 ? ' is-self' : '');
+        const isSelf = num === 1;
+        card.innerHTML =
+          '<div class="nub">'+num+'</div>' +
+          '<div class="body">' +
+            '<label>'+(isSelf ? 'Numărul 1 · tu' : 'Numărul ' + num)+'</label>' +
+            '<div class="placeholder-prompt">' +
+              (isSelf
+                ? 'Ce simți față de tine, văzându-te în această imagine?'
+                : 'Ce simți față de acest număr? Aproape, departe, cald, gol, frică, dor?') +
+            '</div>' +
+            '<textarea placeholder="Scrie liber, fără să cenzurezi..."></textarea>' +
+          '</div>';
+        const ta = card.querySelector('textarea');
+        if(store[num]) ta.value = store[num];
+        ta.addEventListener('input', function(){ store[num] = ta.value; });
+        grid.appendChild(card);
+      }
+    }
+
+    // ---------- STEP 5: FOCUS ----------
+    function pickFocusN(){
+      // Pick number with the largest distance from center (likely "tense")
+      const positions = state.pos1;
+      const self = positions[1] || { x:50, y:50 };
+      let best = 2, bestD = -1;
+      const total = state.mapping.length - 1;
+      for(let i=2; i<=total; i++){
+        const p = positions[i] || { x:50, y:50 };
+        const dx = p.x - self.x, dy = p.y - self.y;
+        const d = dx*dx + dy*dy;
+        if(d > bestD){ bestD = d; best = i; }
+      }
+      return best;
+    }
+    // Update focus on entering step 5
+    const _origSetStep = setStep;
+    function onEnterStep(n){
+      if(n === 5){
+        const num = pickFocusN();
+        state.focusN = num;
+        $('#focusNum').textContent = String(num);
+        $('#focusN').textContent = String(num);
+      }
+    }
+    // wrap setStep
+    const wrappedSetStep = function(n){
+      _origSetStep(n);
+      onEnterStep(n);
+    };
+    // override
+    // (we just call onEnterStep at the right time instead of re-binding everywhere)
+    // Hook into click handler: re-route through this
+    // Easier: monkey-patch
+    setStep = wrappedSetStep;
+
+    // ---------- STEP 8: REVEAL ----------
+    function buildReveal(){
+      const field = $('#fieldReveal');
+      field.innerHTML = '';
+      // decoration
+      const lbl = document.createElement('span');
+      lbl.className = 'field-label';
+      lbl.textContent = 'Constelația ta · dezvăluită';
+      field.appendChild(lbl);
+      ['ring-1','ring-2','ring-3'].forEach(function(r){
+        const d = document.createElement('div');
+        d.className = 'ring ' + r;
+        field.appendChild(d);
+      });
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns,'svg');
+      svg.setAttribute('class','placed-line');
+      svg.setAttribute('viewBox','0 0 100 100');
+      svg.setAttribute('preserveAspectRatio','none');
+      field.appendChild(svg);
+
+      const positions = state.pos2 && Object.keys(state.pos2).length ? state.pos2 : state.pos1;
+      const total = state.mapping.length - 1;
+      const self = positions[1] || { x:50, y:50 };
+
+      // lines
+      svg.innerHTML =
+        '<defs><linearGradient id="rl_reveal" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="#C89BD8" stop-opacity="0.55"></stop>' +
+        '<stop offset="100%" stop-color="#E8B8C9" stop-opacity="0.35"></stop>' +
+        '</linearGradient></defs>';
+      for(let n=2; n<=total; n++){
+        const p = positions[n];
+        if(!p) continue;
+        const line = document.createElementNS(ns,'line');
+        line.setAttribute('x1', self.x);
+        line.setAttribute('y1', self.y);
+        line.setAttribute('x2', p.x);
+        line.setAttribute('y2', p.y);
+        line.setAttribute('stroke','url(#rl_reveal)');
+        line.setAttribute('stroke-width','0.35');
+        svg.appendChild(line);
+      }
+
+      // tokens with names revealed
+      for(let n=1; n<=total; n++){
+        const p = positions[n] || { x:50, y:50 };
+        const tok = document.createElement('div');
+        tok.className = 'ftoken is-revealed' + (n===1?' is-self':'') + (n===state.focusN ? ' is-focus':'');
+        tok.style.left = p.x + '%';
+        tok.style.top  = p.y + '%';
+        const nm = state.mapping[n] || ('Element ' + n);
+        tok.innerHTML = '<span class="rnum">'+n+'</span><span class="rname">'+nm+'</span>';
+        field.appendChild(tok);
+      }
+
+      // reveal list
+      const ul = $('#revealList');
+      ul.innerHTML = '';
+      for(let n=1; n<=total; n++){
+        const li = document.createElement('li');
+        li.innerHTML = '<span class="n">'+n+'</span><span class="nm">'+state.mapping[n]+'</span>';
+        ul.appendChild(li);
+      }
+
+      // observation line — describe one symbolic move
+      const obs = buildObservation();
+      $('#obsLine').textContent = obs;
+    }
+
+    function buildObservation(){
+      const pos1 = state.pos1, pos2 = state.pos2;
+      const map = state.mapping;
+      const total = map.length - 1;
+      const self1 = pos1[1] || { x:50, y:50 };
+
+      // farthest from self in pos1
+      let farN = 2, farD = -1;
+      for(let i=2; i<=total; i++){
+        const p = pos1[i] || self1;
+        const d = (p.x-self1.x)**2 + (p.y-self1.y)**2;
+        if(d > farD){ farD = d; farN = i; }
+      }
+      // biggest mover between pos1 and pos2 (if pos2 exists)
+      let moverN = null, moverD = -1;
+      if(pos2 && Object.keys(pos2).length){
+        for(let i=2; i<=total; i++){
+          const a = pos1[i] || self1;
+          const b = pos2[i] || a;
+          const d = (a.x-b.x)**2 + (a.y-b.y)**2;
+          if(d > moverD){ moverD = d; moverN = i; }
+        }
+      }
+      const farName = map[farN] || ('elementul ' + farN);
+      const moverName = moverN ? (map[moverN] || ('elementul ' + moverN)) : null;
+
+      let s = 'În prima așezare, „'+farName+'" a stat cel mai departe de tine — distanța asta este o informație, nu o vină.';
+      if(moverName && moverN !== farN){
+        s += ' În a doua imagine, „'+moverName+'" a fost cel care s-a mișcat cel mai mult — corpul tău încă îi caută locul.';
+      } else if(moverName){
+        s += ' Și în a doua imagine s-a mișcat cel mai mult — încă cere o reașezare.';
+      }
+      return s;
+    }
+
+    // restart button
+    $('#wizRestart').addEventListener('click', function(){
+      state.step = 1;
+      state.themeId = null;
+      state.picked = [];
+      state.mapping = [];
+      state.pos1 = {};
+      state.pos2 = {};
+      state.feel1 = {};
+      state.feel2 = {};
+      state.focusN = null;
+      // clear UI
+      $$('.theme-card').forEach(function(c){ c.classList.remove('is-on'); });
+      $$('.pick-chip').forEach(function(c){ c.classList.remove('is-on'); });
+      $('#next1').disabled = true;
+      $('#next2').disabled = true;
+      $('#pickBar').style.width = '0%';
+      $('#pickCountLabel').textContent = '0 elemente alese · minim 3';
+      setStep(1);
+    });
+
+    // init
+    setStep(1);
+  })();
+</script>
+
+</body>
+</html>
